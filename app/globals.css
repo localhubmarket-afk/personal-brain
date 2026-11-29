@@ -6,11 +6,43 @@
   --text-secondary: #4a4a4a;
   --accent-focus: #005fcc;
   --border-card: #d4d4d0;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f0f0ec;
+  --border-interactive: #6e6e68;
+  --accent-subtle: #e7f0fb;
+  --edge-muted: #b5b5ae;
+  --font-active: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+html[data-contrast="high"] {
+  --bg-surface: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --accent-focus: #005fcc;
+  --border-card: #000000;
+  --surface-elevated: #ffffff;
+  --surface-muted: #ffffff;
+  --border-interactive: #000000;
+  --accent-subtle: #ddeafb;
+  --edge-muted: #595959;
+}
+
+html[data-font="dyslexic"] {
+  --font-active: var(--font-dyslexic), system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.014em;
+  word-spacing: 0.05em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background-color: var(--bg-surface);
   color: var(--text-primary);
+  font-family: var(--font-active);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -22,4 +54,58 @@ p {
 :focus-visible {
   outline: 3px solid var(--accent-focus);
   outline-offset: 2px;
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border-card) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border-card) 45%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html[data-contrast="high"] .blueprint-grid {
+  background-image: none;
+}
+
+.toggle-seg-btn {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.toggle-seg-btn:hover {
+  background-color: var(--surface-muted);
+}
+
+.toggle-seg-btn[data-state="active"] {
+  background-color: var(--text-primary);
+  color: var(--bg-surface);
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .toggle-seg-btn[data-state="auto-list"] {
+    background-color: var(--text-primary);
+    color: var(--bg-surface);
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 768px) {
+  .toggle-seg-btn[data-state="auto-map"] {
+    background-color: var(--text-primary);
+    color: var(--bg-surface);
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
