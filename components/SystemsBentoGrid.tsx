@@ -83,7 +83,7 @@ function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
             fill="var(--text-secondary)"
             fontFamily="monospace"
           >
-            SUPABASE RLS
+            ZERO-PII RLS
           </text>
 
           <line
@@ -122,7 +122,7 @@ function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
             fill="var(--text-secondary)"
             fontFamily="monospace"
           >
-            CA PRIVACY
+            CA SOVEREIGN
           </text>
         </svg>
       );
@@ -161,7 +161,7 @@ function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
             fill="var(--text-secondary)"
             fontFamily="monospace"
           >
-            ZERO MATH
+            W3C COGA
           </text>
 
           <line
@@ -229,7 +229,7 @@ function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
             fill="currentColor"
             fontFamily="monospace"
           >
-            30-DAY ROLL
+            AXE + NASA-TLX
           </text>
           <text
             x="271"
@@ -268,7 +268,7 @@ function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
             fill="currentColor"
             fontFamily="monospace"
           >
-            SPONSORS
+            BC-S0085233
           </text>
           <text
             x="48"
@@ -278,7 +278,7 @@ function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
             fill="var(--text-secondary)"
             fontFamily="monospace"
           >
-            BC SOCIETY
+            NON-PROFIT
           </text>
 
           <line
@@ -307,7 +307,7 @@ function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
             fill="currentColor"
             fontFamily="monospace"
           >
-            LOCAL ART
+            NATIVE CSS
           </text>
           <text
             x="161"
@@ -385,7 +385,7 @@ function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
             fill="currentColor"
             fontFamily="monospace"
           >
-            FRAMEWORK CORE
+            COGA + CSS
           </text>
           <text
             x="64"
@@ -395,7 +395,7 @@ function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
             fill="var(--text-secondary)"
             fontFamily="monospace"
           >
-            SVO + SPATIAL
+            CAN-ASC-3.1/6.2
           </text>
 
           <path
@@ -500,7 +500,7 @@ export function SystemsBentoGrid() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="mb-8 pb-6 border-b border-[var(--border-card)]">
           <div className="font-mono text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-2">
-            03 / SHIPPED ARCHITECTURE &amp; LIVE PROOF
+            03 / SHIPPED ARCHITECTURE &amp; GOVERNANCE BOUNDARIES
           </div>
           <h2
             id="systems-heading"
@@ -508,10 +508,10 @@ export function SystemsBentoGrid() {
           >
             Connected Systems Grid
           </h2>
-          <div className="max-w-2xl text-sm sm:text-base text-[var(--text-secondary)]">
-            Three live deployments and one unifying architectural methodology
-            removing structural barriers across markets, fitness, and local
-            arts.
+          <div className="max-w-3xl text-sm sm:text-base text-[var(--text-secondary)]">
+            Sovereign Canadian GovTech SaaS, open-source W3C COGA R&amp;D, and
+            separately governed BC non-profit infrastructure engineered to WCAG
+            2.2 Level AA.
           </div>
         </div>
 
@@ -535,7 +535,7 @@ export function SystemsBentoGrid() {
               >
                 <div>
                   {/* Card Header */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-focus)] font-bold">
                       {project.code} • {project.category}
                     </span>
@@ -543,6 +543,12 @@ export function SystemsBentoGrid() {
                       {project.statusLabel}
                     </span>
                   </div>
+
+                  {project.governanceBadge && (
+                    <div className="mb-3 inline-block font-mono text-[11px] font-semibold text-[var(--text-primary)] bg-[var(--accent-subtle)] border border-[var(--accent-focus)] px-2.5 py-1">
+                      {project.governanceBadge}
+                    </div>
+                  )}
 
                   <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)] mb-4">
                     {project.name}
@@ -588,6 +594,17 @@ export function SystemsBentoGrid() {
                         {project.wcagStandard}
                       </dd>
                     </div>
+
+                    {project.verificationSlot && (
+                      <div className="border border-[var(--border-card)] bg-[var(--bg-surface)] p-3">
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-focus)] font-bold mb-1">
+                          CI/CD &amp; Cognitive Telemetry
+                        </dt>
+                        <dd className="text-xs text-[var(--text-primary)] leading-relaxed">
+                          {project.verificationSlot}
+                        </dd>
+                      </div>
+                    )}
                   </dl>
                 </div>
 
@@ -611,7 +628,7 @@ export function SystemsBentoGrid() {
                       ))
                     ) : (
                       <span className="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--text-secondary)] px-2.5 border border-[var(--border-card)] bg-[var(--bg-surface)]">
-                        Shared Cross-System Blueprint
+                        Shared Cross-System Standard
                       </span>
                     )}
                   </div>

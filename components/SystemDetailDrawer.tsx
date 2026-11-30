@@ -97,6 +97,11 @@ export function SystemDetailDrawer({
             >
               {project.name}
             </h2>
+            {project.governanceBadge && (
+              <div className="mt-2 inline-block font-mono text-xs font-semibold bg-[var(--accent-subtle)] border border-[var(--accent-focus)] text-[var(--text-primary)] px-2.5 py-1">
+                {project.governanceBadge}
+              </div>
+            )}
           </div>
 
           <button
@@ -172,6 +177,17 @@ export function SystemDetailDrawer({
               {project.wcagStandard}
             </div>
           </div>
+
+          {project.verificationSlot && (
+            <div className="border-t border-[var(--border-card)] pt-4">
+              <div className="font-mono text-xs uppercase tracking-wider text-[var(--accent-focus)] font-bold mb-2">
+                CI/CD &amp; Cognitive Load Telemetry
+              </div>
+              <div className="text-sm text-[var(--text-primary)] leading-relaxed bg-[var(--surface-elevated)] border border-[var(--border-card)] p-3.5">
+                {project.verificationSlot}
+              </div>
+            </div>
+          )}
 
           <div className="border-t border-[var(--border-card)] pt-4">
             <div className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-2">

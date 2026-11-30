@@ -14,6 +14,21 @@
   --font-active: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
+@media (prefers-contrast: more) {
+  html:not([data-contrast="standard"]) {
+    --bg-surface: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #000000;
+    --accent-focus: #005fcc;
+    --border-card: #000000;
+    --surface-elevated: #ffffff;
+    --surface-muted: #ffffff;
+    --border-interactive: #000000;
+    --accent-subtle: #ddeafb;
+    --edge-muted: #595959;
+  }
+}
+
 html[data-contrast="high"] {
   --bg-surface: #ffffff;
   --text-primary: #000000;
@@ -61,6 +76,12 @@ p {
     linear-gradient(to right, color-mix(in srgb, var(--border-card) 45%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in srgb, var(--border-card) 45%, transparent) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+@media (prefers-contrast: more) {
+  html:not([data-contrast="standard"]) .blueprint-grid {
+    background-image: none;
+  }
 }
 
 html[data-contrast="high"] .blueprint-grid {

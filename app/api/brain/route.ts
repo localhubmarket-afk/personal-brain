@@ -1,9 +1,16 @@
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import {
   answerFromLocalBrain,
+  extractCitedIdsFromText,
+  getCitationsByIds,
+  HARD_BLOCK_MESSAGE,
+  isHardBlockedQuery,
+  isUnrecordedTopicQuery,
   REFUSAL_MESSAGE,
-  serializeBrainKnowledge,
+  retrieveRelevantPassages,
+  type StaticBrainPassage,
 } from "@/data/brainData";
+import { logBrainInteraction } from "@/lib/brainLogger";
 
 const MAX_QUESTION_CHARS = 300;
 const MAX_OUTPUT_TOKENS = 350;
@@ -69,17 +76,30 @@ function isValidQuestionPayload(
   return typeof candidate === "string";
 }
 
-const SYSTEM_INSTRUCTION = `You are the grounded architecture assistant for François Forestier's "Personal Brain" systems portfolio.
+function buildPassageGroundedPrompt(
+  passages: readonly StaticBrainPassage[]
+): string {
+  const formattedPassages = passages
+    .map(
+      (p) =>
+        `[ID: ${p.id}] (${p.title} — ${p.sectionHref})\n${p.content}`
+    )
+    .join("\n\n");
 
-STRICT RULES:
-1. Use ONLY the verified JSON knowledge source below. Never invent metrics, dates, employers, co-founders, schools, phone numbers, or features not explicitly present in the JSON.
-2. Write in short, declarative Subject-Verb-Object (SVO) sentences using a detached European professional tone. Keep answers concise (2 to 4 short sentences).
-3. Do NOT use markdown headings or bullet walls; return clean plain prose.
-4. If the user asks about career history, past employment, retail roles, education, phone numbers, co-founder names, or ANY detail not recorded in the JSON below, respond with this exact sentence and nothing else:
+  return `You are the static-passage portfolio index for François Forestier (Principal Accessibility Systems Architect & Commercial Operator).
+
+STRICT LIABILITY & EDITORIAL RULES (Moffatt v. Air Canada compliance):
+1. Answer ONLY using facts explicitly stated in the RETRIEVED STATIC PASSAGES below. Never invent metrics, employers, schools, phone numbers, co-founder names, or external claims.
+2. NEVER claim any software is certified under WCAG or VPAT; state "engineered to WCAG 2.2 Level AA" where relevant.
+3. NEVER issue pricing quotes, compliance warranties, contract terms, or scheduling/availability commitments. If asked for any of those, respond with this exact sentence only:
+"${HARD_BLOCK_MESSAGE}"
+4. If the question asks for career history, education, or unrecorded details absent from the passages below, respond with this exact sentence only:
 "${REFUSAL_MESSAGE}"
+5. Write 2 to 4 short, declarative Subject-Verb-Object (SVO) sentences in plain prose (no markdown headings or bullet lists) and append exact inline source tags such as [ID: LMH-01] for every passage used.
 
-VERIFIED PORTFOLIO KNOWLEDGE JSON:
-${serializeBrainKnowledge()}`;
+RETRIEVED STATIC PASSAGES:
+${formattedPassages}`;
+}
 
 export async function POST(request: Request): Promise<Response> {
   const clientKey = getClientKey(request);
@@ -127,16 +147,82 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
+  // 1. Deterministic Hard-Block Pre-Check (Moffatt v. Air Canada liability guardrail)
+  if (isHardBlockedQuery(trimmedQuestion)) {
+    logBrainInteraction({
+      question: trimmedQuestion,
+      mode: "guardrail",
+      blockedFlag: true,
+      citedIds: [],
+      responseLength: HARD_BLOCK_MESSAGE.length,
+    });
+
+    return Response.json({
+      answer: HARD_BLOCK_MESSAGE,
+      mode: "guardrail" as const,
+      blocked: true,
+      citations: [],
+    });
+  }
+
+  // 2. Deterministic Unrecorded Career / Personal Topic Refusal
+  if (isUnrecordedTopicQuery(trimmedQuestion)) {
+    logBrainInteraction({
+      question: trimmedQuestion,
+      mode: "guardrail",
+      blockedFlag: false,
+      citedIds: [],
+      responseLength: REFUSAL_MESSAGE.length,
+    });
+
+    return Response.json({
+      answer: REFUSAL_MESSAGE,
+      mode: "guardrail" as const,
+      blocked: false,
+      citations: [],
+    });
+  }
+
+  // 3. Static Passage Retrieval from data/brainData.ts
+  const retrievedPassages = retrieveRelevantPassages(trimmedQuestion, 4);
+  if (retrievedPassages.length === 0) {
+    logBrainInteraction({
+      question: trimmedQuestion,
+      mode: "local",
+      blockedFlag: false,
+      citedIds: [],
+      responseLength: REFUSAL_MESSAGE.length,
+    });
+
+    return Response.json({
+      answer: REFUSAL_MESSAGE,
+      mode: "local" as const,
+      blocked: false,
+      citations: [],
+    });
+  }
+
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
-    const fallbackAnswer = answerFromLocalBrain(trimmedQuestion);
+    const localResult = answerFromLocalBrain(trimmedQuestion);
+    logBrainInteraction({
+      question: trimmedQuestion,
+      mode: localResult.blocked ? "guardrail" : "local",
+      blockedFlag: localResult.blocked,
+      citedIds: localResult.citedIds,
+      responseLength: localResult.answer.length,
+    });
+
     return Response.json({
-      answer: fallbackAnswer,
-      mode: "local" as const,
+      answer: localResult.answer,
+      mode: localResult.blocked ? ("guardrail" as const) : ("local" as const),
+      blocked: localResult.blocked,
+      citations: localResult.citations,
     });
   }
 
   const modelId = process.env.GEMINI_MODEL?.trim() || "gemini-4-hydrogen";
+  const fallbackIds = retrievedPassages.map((p) => p.id);
 
   try {
     const ai = new GoogleGenAI({ apiKey });
@@ -144,32 +230,77 @@ export async function POST(request: Request): Promise<Response> {
       model: modelId,
       contents: trimmedQuestion,
       config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
+        systemInstruction: buildPassageGroundedPrompt(retrievedPassages),
         maxOutputTokens: MAX_OUTPUT_TOKENS,
-        temperature: 0.1,
+        temperature: 0.05,
         thinkingConfig: {
           thinkingLevel: ThinkingLevel.LOW,
         },
       },
     });
 
-    const text = result.text?.trim();
-    if (!text) {
+    const rawText = result.text?.trim();
+    if (!rawText) {
+      const fallback = answerFromLocalBrain(trimmedQuestion);
+      logBrainInteraction({
+        question: trimmedQuestion,
+        mode: "local",
+        blockedFlag: fallback.blocked,
+        citedIds: fallback.citedIds,
+        responseLength: fallback.answer.length,
+      });
+
       return Response.json({
-        answer: answerFromLocalBrain(trimmedQuestion),
+        answer: fallback.answer,
         mode: "local" as const,
+        blocked: fallback.blocked,
+        citations: fallback.citations,
       });
     }
 
+    const isRefusalOrBlock =
+      rawText === HARD_BLOCK_MESSAGE || rawText === REFUSAL_MESSAGE;
+    const citedIds = isRefusalOrBlock
+      ? []
+      : extractCitedIdsFromText(rawText, fallbackIds.slice(0, 2));
+    const answerWithCitations =
+      !isRefusalOrBlock && !/\[ID:\s*[A-Z]+-\d+\]/i.test(rawText)
+        ? `${rawText} ${citedIds.map((id) => `[ID: ${id}]`).join(" ")}`.trim()
+        : rawText;
+
+    const citations = getCitationsByIds(citedIds);
+    const blockedFlag = rawText === HARD_BLOCK_MESSAGE;
+
+    logBrainInteraction({
+      question: trimmedQuestion,
+      mode: blockedFlag ? "guardrail" : "gemini",
+      blockedFlag,
+      citedIds,
+      responseLength: answerWithCitations.length,
+    });
+
     return Response.json({
-      answer: text,
-      mode: "gemini" as const,
+      answer: answerWithCitations,
+      mode: blockedFlag ? ("guardrail" as const) : ("gemini" as const),
+      blocked: blockedFlag,
       model: modelId,
+      citations,
     });
   } catch {
+    const fallback = answerFromLocalBrain(trimmedQuestion);
+    logBrainInteraction({
+      question: trimmedQuestion,
+      mode: "local",
+      blockedFlag: fallback.blocked,
+      citedIds: fallback.citedIds,
+      responseLength: fallback.answer.length,
+    });
+
     return Response.json({
-      answer: answerFromLocalBrain(trimmedQuestion),
+      answer: fallback.answer,
       mode: "local" as const,
+      blocked: fallback.blocked,
+      citations: fallback.citations,
     });
   }
 }

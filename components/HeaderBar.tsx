@@ -1,21 +1,31 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useSyncExternalStore } from "react";
 import { identityData } from "@/data/brainData";
+
+export type HeaderRouteContext = "home" | "press-en" | "press-fr";
+
+interface HeaderBarProps {
+  activeRoute?: HeaderRouteContext;
+}
 
 const FONT_STORAGE_KEY = "pb-dyslexic-font";
 const CONTRAST_STORAGE_KEY = "pb-high-contrast";
 const PREFS_CHANGE_EVENT = "pb-prefs-change";
 
 let memoryFontFallback = false;
-let memoryContrastFallback = false;
+let memoryContrastFallback: "auto" | "high" | "standard" = "auto";
 
 function subscribePrefs(onStoreChange: () => void): () => void {
   window.addEventListener(PREFS_CHANGE_EVENT, onStoreChange);
   window.addEventListener("storage", onStoreChange);
+  const contrastMql = window.matchMedia("(prefers-contrast: more)");
+  contrastMql.addEventListener("change", onStoreChange);
   return () => {
     window.removeEventListener(PREFS_CHANGE_EVENT, onStoreChange);
     window.removeEventListener("storage", onStoreChange);
+    contrastMql.removeEventListener("change", onStoreChange);
   };
 }
 
@@ -34,27 +44,30 @@ function getFontSnapshot(): boolean {
 function getContrastSnapshot(): boolean {
   try {
     const raw = window.localStorage.getItem(CONTRAST_STORAGE_KEY);
-    if (raw !== null) {
-      return raw === "true";
+    if (raw === "high" || raw === "true") {
+      return true;
+    }
+    if (raw === "standard" || raw === "false") {
+      return false;
     }
   } catch {
-    // Fall back to in-memory toggle state if storage is unavailable
+    if (memoryContrastFallback !== "auto") {
+      return memoryContrastFallback === "high";
+    }
   }
-  return memoryContrastFallback;
+  if (memoryContrastFallback !== "auto") {
+    return memoryContrastFallback === "high";
+  }
+  return window.matchMedia("(prefers-contrast: more)").matches;
 }
 
 function getServerFalseSnapshot(): boolean {
   return false;
 }
 
-const NAV_ITEMS = [
-  { label: "Mission", href: "#mission" },
-  { label: "System Map", href: "#system-map" },
-  { label: "Systems", href: "#systems" },
-  { label: "Ask the Brain", href: "#ask-the-brain" },
-] as const;
+export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
+  const isFrench = activeRoute === "press-fr";
 
-export function HeaderBar() {
   const dyslexicFont = useSyncExternalStore(
     subscribePrefs,
     getFontSnapshot,
@@ -78,7 +91,7 @@ export function HeaderBar() {
     if (highContrast) {
       document.documentElement.dataset.contrast = "high";
     } else {
-      delete document.documentElement.dataset.contrast;
+      document.documentElement.dataset.contrast = "standard";
     }
   }, [highContrast]);
 
@@ -95,14 +108,43 @@ export function HeaderBar() {
 
   function toggleHighContrast() {
     const next = !highContrast;
-    memoryContrastFallback = next;
+    const modeValue = next ? "high" : "standard";
+    memoryContrastFallback = modeValue;
     try {
-      window.localStorage.setItem(CONTRAST_STORAGE_KEY, String(next));
+      window.localStorage.setItem(CONTRAST_STORAGE_KEY, modeValue);
     } catch {
       // Ignore storage write errors
     }
     window.dispatchEvent(new Event(PREFS_CHANGE_EVENT));
   }
+
+  const anchorPrefix = activeRoute === "home" ? "" : "/";
+  const navItems = isFrench
+    ? [
+        { label: "Mission", href: "/#mission", isPress: false },
+        { label: "Carte système", href: "/#system-map", isPress: false },
+        { label: "Systèmes", href: "/#systems", isPress: false },
+        { label: "Index IA", href: "/#ask-the-brain", isPress: false },
+        { label: "Dossier de presse", href: "/fr/presse", isPress: true },
+      ]
+    : [
+        { label: "Mission", href: `${anchorPrefix}#mission`, isPress: false },
+        {
+          label: "System Map",
+          href: `${anchorPrefix}#system-map`,
+          isPress: false,
+        },
+        { label: "Systems", href: `${anchorPrefix}#systems`, isPress: false },
+        {
+          label: "Ask the Brain",
+          href: `${anchorPrefix}#ask-the-brain`,
+          isPress: false,
+        },
+        { label: "Press Kit", href: "/press", isPress: true },
+      ];
+
+  const isOnPressPage =
+    activeRoute === "press-en" || activeRoute === "press-fr";
 
   return (
     <header className="relative md:sticky md:top-0 z-30 w-full bg-[var(--bg-surface)] border-b border-[var(--border-card)]">
@@ -110,17 +152,19 @@ export function HeaderBar() {
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           {/* Brand & mobile primary CTA row */}
           <div className="flex items-center justify-between gap-3">
-            <a
-              href="#mission"
+            <Link
+              href="/"
               className="inline-flex min-h-[44px] min-w-[44px] flex-col justify-center pr-2"
             >
               <span className="text-base font-bold tracking-tight text-[var(--text-primary)] leading-tight">
                 {identityData.displayName}
               </span>
               <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] leading-tight">
-                {identityData.subtitleShort}
+                {isFrench
+                  ? "Architecte systèmes d'accessibilité"
+                  : identityData.subtitleShort}
               </span>
-            </a>
+            </Link>
 
             <a
               href={identityData.links.mailto}
@@ -132,30 +176,57 @@ export function HeaderBar() {
 
           {/* Always-visible primary navigation (never hidden behind hover or hamburger) */}
           <nav
-            aria-label="Primary"
+            aria-label={isFrench ? "Navigation principale" : "Primary"}
             className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-1"
           >
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-card)] sm:border-transparent hover:border-[var(--border-interactive)] hover:bg-[var(--surface-muted)] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item, idx) => {
+              const isLastOdd = idx === navItems.length - 1;
+              const activeHighlight =
+                item.isPress && isOnPressPage
+                  ? "bg-[var(--accent-subtle)] border-[var(--accent-focus)] font-semibold"
+                  : "border-[var(--border-card)] sm:border-transparent hover:border-[var(--border-interactive)] hover:bg-[var(--surface-muted)]";
+
+              if (item.isPress) {
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isOnPressPage ? "page" : undefined}
+                    className={`${isLastOdd ? "col-span-2 sm:col-span-1" : ""} inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-sm font-medium text-[var(--text-primary)] border transition-colors ${activeHighlight}`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
+
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-card)] sm:border-transparent hover:border-[var(--border-interactive)] hover:bg-[var(--surface-muted)] transition-colors"
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Accessibility Control Bar & Desktop Contact CTA */}
+          {/* First-Party Native CSS Accessibility Control Bar & Desktop Contact CTA */}
           <div
             role="group"
-            aria-label="Reading and contrast controls"
+            aria-label={
+              isFrench
+                ? "Préférences natives CSS de lecture et contraste"
+                : "First-party CSS reading and contrast preferences"
+            }
+            aria-describedby="first-party-css-disclosure"
             className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center"
           >
             <button
               type="button"
               onClick={toggleDyslexicFont}
               aria-pressed={dyslexicFont}
+              title={identityData.firstPartyPreferenceNote}
               className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 px-3 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
                 dyslexicFont
                   ? "bg-[var(--accent-subtle)] text-[var(--text-primary)] border-[var(--accent-focus)] font-semibold"
@@ -168,7 +239,7 @@ export function HeaderBar() {
               >
                 Aa
               </span>
-              <span>Dyslexic Font</span>
+              <span>{isFrench ? "Police dyslexie" : "Dyslexic Font"}</span>
               <span className="sr-only">
                 {dyslexicFont ? "(Active)" : "(Inactive)"}
               </span>
@@ -184,6 +255,7 @@ export function HeaderBar() {
               type="button"
               onClick={toggleHighContrast}
               aria-pressed={highContrast}
+              title={identityData.firstPartyPreferenceNote}
               className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 px-3 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
                 highContrast
                   ? "bg-[var(--text-primary)] text-[var(--bg-surface)] border-[var(--text-primary)] font-semibold"
@@ -194,7 +266,7 @@ export function HeaderBar() {
                 aria-hidden="true"
                 className="inline-block h-3 w-3 rounded-full border border-current bg-current"
               />
-              <span>High Contrast</span>
+              <span>{isFrench ? "Contraste élevé" : "High Contrast"}</span>
               <span className="sr-only">
                 {highContrast ? "(Active)" : "(Inactive)"}
               </span>
@@ -213,6 +285,16 @@ export function HeaderBar() {
               Contact
             </a>
           </div>
+        </div>
+
+        {/* First-Party Native CSS Preference Disclosure (EN 301 549 v4.1.1 Clause 9.7 & W3C COGA Objective 8) */}
+        <div
+          id="first-party-css-disclosure"
+          className="mt-2 pt-2 border-t border-[var(--border-card)] font-mono text-[11px] text-[var(--text-secondary)] leading-snug"
+        >
+          {isFrench
+            ? "Préférences natives CSS de première partie respectant prefers-reduced-motion et prefers-contrast du système (EN 301 549 v4.1.1 clause 9.7 et W3C COGA objectif 8) — aucune surcouche JavaScript tierce."
+            : identityData.firstPartyPreferenceNote}
         </div>
       </div>
     </header>

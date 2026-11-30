@@ -1,11 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { promptChips } from "@/data/brainData";
+import {
+  BRAIN_UI_SCOPE_NOTICE,
+  promptChips,
+  type CitedSource,
+} from "@/data/brainData";
 
 interface BrainApiResponse {
   answer: string;
-  mode: "gemini" | "local";
+  mode: "gemini" | "local" | "guardrail";
+  blocked?: boolean;
+  citations?: readonly CitedSource[];
   model?: string;
   error?: string;
 }
@@ -18,7 +25,11 @@ export function AskTheBrain() {
     null
   );
   const [answer, setAnswer] = useState<string | null>(null);
-  const [mode, setMode] = useState<"gemini" | "local" | null>(null);
+  const [mode, setMode] = useState<"gemini" | "local" | "guardrail" | null>(
+    null
+  );
+  const [blocked, setBlocked] = useState(false);
+  const [citations, setCitations] = useState<readonly CitedSource[]>([]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -51,6 +62,8 @@ export function AskTheBrain() {
 
       setAnswer(payload.answer);
       setMode(payload.mode);
+      setBlocked(Boolean(payload.blocked));
+      setCitations(payload.citations ?? []);
     } catch {
       setErrorMessage(
         "Network request failed. Please check your connection or use the direct links below."
@@ -80,7 +93,7 @@ export function AskTheBrain() {
         <div className="max-w-4xl">
           <div className="mb-6 pb-5 border-b border-[var(--border-card)]">
             <div className="font-mono text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-2">
-              04 / GROUNDED PORTFOLIO Q&amp;A
+              04 / STATIC-PASSAGE PORTFOLIO INDEX
             </div>
             <h2
               id="ask-brain-heading"
@@ -89,8 +102,9 @@ export function AskTheBrain() {
               Ask the Brain
             </h2>
             <div className="text-sm sm:text-base text-[var(--text-secondary)]">
-              Strictly grounded in verified portfolio architecture. Unrecorded
-              personal or career details are refused rather than guessed.
+              Retrieves static ID&apos;d portfolio records with inline source
+              citations. Pricing quotes, compliance warranties, and availability
+              commitments are deterministically refused.
             </div>
           </div>
 
@@ -120,14 +134,15 @@ export function AskTheBrain() {
             </div>
           </div>
 
-          {/* Custom Question Form */}
+          {/* Custom Question Form + Non-Binding Liability Scope Notice */}
           <form onSubmit={handleFormSubmit} className="mb-6">
             <div className="flex items-baseline justify-between gap-2 mb-2">
               <label
                 htmlFor="brain-question-input"
                 className="text-sm font-semibold text-[var(--text-primary)]"
               >
-                Ask a question about the systems, WCAG 2.2 strategy, or stack
+                Query static portfolio records (WCAG 2.2 AA, W3C COGA, systems,
+                or 2026–2027 regulations)
               </label>
               <span
                 aria-live="off"
@@ -143,8 +158,9 @@ export function AskTheBrain() {
                 type="text"
                 value={question}
                 maxLength={MAX_QUESTION_LENGTH}
+                aria-describedby="brain-scope-notice"
                 onChange={(event) => setQuestion(event.target.value)}
-                placeholder="e.g., How does Local Market Hub apply WCAG 2.2 Level AA?"
+                placeholder="e.g., How does WestPacific LOCAL ART separate non-profit governance?"
                 className="min-h-[44px] flex-1 px-3.5 py-2.5 text-base bg-[var(--surface-elevated)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/75 border border-[var(--border-interactive)]"
               />
               <button
@@ -152,8 +168,16 @@ export function AskTheBrain() {
                 disabled={isLoading || question.trim().length === 0}
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-6 py-2.5 text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-surface)] border border-[var(--text-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer"
               >
-                {isLoading ? "Synthesizing..." : "Ask Brain"}
+                {isLoading ? "Retrieving..." : "Ask Brain"}
               </button>
+            </div>
+
+            {/* Visible Non-Binding Scope Notice (Moffatt v. Air Canada mitigation) */}
+            <div
+              id="brain-scope-notice"
+              className="mt-2.5 text-xs text-[var(--text-secondary)] leading-relaxed border-l-2 border-[var(--border-interactive)] pl-3"
+            >
+              {BRAIN_UI_SCOPE_NOTICE}
             </div>
           </form>
 
@@ -165,7 +189,7 @@ export function AskTheBrain() {
           >
             {isLoading ? (
               <div className="font-mono text-sm text-[var(--text-secondary)]">
-                Querying grounded knowledge graph...
+                Retrieving static portfolio passages...
               </div>
             ) : errorMessage ? (
               <div
@@ -178,34 +202,73 @@ export function AskTheBrain() {
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border-card)]">
                   <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-                    Grounded Response
+                    {blocked ? "Scope Boundary Refusal" : "Passage-Grounded Output"}
                   </span>
-                  {mode === "local" ? (
+                  {mode === "guardrail" ? (
+                    <span className="font-mono text-xs px-2.5 py-1 bg-[var(--bg-surface)] border border-[var(--border-interactive)] text-[var(--text-primary)]">
+                      Deterministic Scope Guardrail — Non-Binding Index
+                    </span>
+                  ) : mode === "local" ? (
                     <span className="font-mono text-xs px-2.5 py-1 bg-[var(--bg-surface)] border border-[var(--border-interactive)] text-[var(--text-primary)]">
                       Local Knowledge Mode — Add GEMINI_API_KEY for live AI synthesis
                     </span>
                   ) : (
                     <span className="font-mono text-xs px-2.5 py-1 bg-[var(--accent-subtle)] border border-[var(--accent-focus)] text-[var(--text-primary)]">
-                      Live Gemini Synthesis • Strict SVO Grounding
+                      Live Gemini Synthesis • Static Passage Citations
                     </span>
                   )}
                 </div>
 
                 {submittedQuestion && (
                   <div className="font-mono text-xs text-[var(--text-secondary)] mb-2">
-                    Prompt: &ldquo;{submittedQuestion}&rdquo;
+                    Query: &ldquo;{submittedQuestion}&rdquo;
                   </div>
                 )}
 
                 <div className="text-base text-[var(--text-primary)] leading-relaxed">
                   {answer}
                 </div>
+
+                {citations.length > 0 && (
+                  <div className="mt-4 pt-3 border-t border-[var(--border-card)]">
+                    <div className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+                      Verified Source Passages (Jump to Section)
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {citations.map((cite) =>
+                        cite.sectionHref.startsWith("/press") ? (
+                          <Link
+                            key={cite.id}
+                            href={cite.sectionHref}
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
+                          >
+                            <span className="font-mono font-bold text-[var(--accent-focus)]">
+                              [ID: {cite.id}]
+                            </span>
+                            <span>{cite.sectionLabel}</span>
+                          </Link>
+                        ) : (
+                          <a
+                            key={cite.id}
+                            href={cite.sectionHref.replace(/^\//, "")}
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
+                          >
+                            <span className="font-mono font-bold text-[var(--accent-focus)]">
+                              [ID: {cite.id}]
+                            </span>
+                            <span>{cite.sectionLabel}</span>
+                          </a>
+                        )
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="text-sm text-[var(--text-secondary)]">
                 Select one of the three prompts above or enter a question (up to
-                300 characters) to inspect the verified portfolio knowledge
-                layer.
+                300 characters) to query static portfolio records with inline
+                source citations.
               </div>
             )}
           </div>
