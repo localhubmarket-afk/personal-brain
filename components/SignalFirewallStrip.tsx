@@ -17,22 +17,22 @@ export function SignalFirewallStrip() {
             Signal-Firewalled Audience Routing
           </h2>
           <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-            Commercial SaaS • Press • Career History • Non-Profit &amp; Open Source
+            Commercial SaaS • Press &amp; Media • Open Source &amp; Non-Profit
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {signalFirewallCards.map((card) => (
             <article
               key={card.id}
               className="flex flex-col justify-between border border-[var(--border-card)] bg-[var(--bg-surface)] p-5"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-focus)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[var(--accent-focus)]">
                     {card.code}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)] border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2 py-0.5">
+                  <span className="font-mono text-[0.625rem] uppercase tracking-wider text-[var(--text-secondary)] border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2 py-0.5">
                     {card.boundaryNote}
                   </span>
                 </div>

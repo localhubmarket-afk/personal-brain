@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, Atkinson_Hyperlegible, Geist_Mono } from "next/font/google";
+import { Lexend, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const atkinsonHyperlegible = Atkinson_Hyperlegible({
-  variable: "--font-dyslexic",
-  weight: ["400", "700"],
+const lexend = Lexend({
+  variable: "--font-lexend",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -68,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${atkinsonHyperlegible.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${lexend.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script

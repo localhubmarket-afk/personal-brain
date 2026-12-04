@@ -17,16 +17,16 @@ export function MissionHero() {
 
           <h1
             id="mission-heading"
-            className="text-2xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[var(--text-primary)] leading-[1.12] mb-4"
+            className="text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[var(--text-primary)] leading-[1.14] mb-4"
           >
             {identityData.heroHeadline}
           </h1>
 
-          <div className="text-base sm:text-xl font-medium text-[var(--text-primary)] leading-snug mb-6 max-w-4xl">
+          <div className="text-base sm:text-xl font-medium text-[var(--text-primary)] leading-snug mb-6 max-w-[65ch]">
             {identityData.heroSubheadline}
           </div>
 
-          <p className="max-w-[70ch] text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+          <p className="max-w-[65ch] text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
             {identityData.heroThesisSentences.join(" ")}
           </p>
 
@@ -41,7 +41,7 @@ export function MissionHero() {
               >
                 <span
                   aria-hidden="true"
-                  className="font-mono text-xs text-[var(--accent-focus)] font-bold"
+                  className="font-mono text-xs text-[var(--accent-focus)] font-bold shrink-0"
                 >
                   0{index + 1}
                 </span>
@@ -66,17 +66,6 @@ export function MissionHero() {
                 →
               </span>
             </Link>
-            <a
-              href={identityData.links.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-4 text-sm font-medium bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:bg-[var(--surface-muted)] transition-colors"
-            >
-              <span>{identityData.links.linkedinLabel}</span>
-              <span aria-hidden="true" className="font-mono text-xs">
-                ↗
-              </span>
-            </a>
           </div>
         </div>
       </div>

@@ -135,7 +135,7 @@ export interface PromptChip {
 }
 
 export const REFUSAL_MESSAGE =
-  "That detail is not recorded in this portfolio. Contact François directly at francois@localmarkethub.ca or review his career background on LinkedIn.";
+  "That detail is not recorded in this portfolio. Contact François directly at francois@localmarkethub.ca or connect via LinkedIn.";
 
 export const HARD_BLOCK_MESSAGE =
   "This interactive index does not issue pricing quotes, compliance warranties, or availability commitments. Contact François directly at francois@localmarkethub.ca.";
@@ -162,7 +162,7 @@ export const identityData: IdentityProfile = {
   heroThesisSentences: [
     "Local Market Hub, 7am-gym-app, and WestPacific LOCAL ART demonstrate shipped WCAG 2.2 Level AA architecture across sovereign GovTech, consumer health, and non-profit community infrastructure.",
     "Dyslexia forced me to treat dense forms as systems defects; I engineer cognitive load out of municipal and consumer software.",
-    "First-party native CSS preference tokens, spatial UI mapping, and static-grounded AI replace fragile third-party overlays with durable economic access.",
+    "Permanent Lexend typography, first-party CSS spacing and contrast tokens, spatial UI mapping, and static-grounded AI replace fragile third-party overlays with durable economic access.",
   ],
   heroChips: [
     "Engineered to WCAG 2.2 AA",
@@ -171,19 +171,19 @@ export const identityData: IdentityProfile = {
     "Vancouver, BC — EN / FR",
   ],
   firstPartyPreferenceNote:
-    "First-party native CSS design-token preferences honoring OS prefers-reduced-motion and prefers-contrast (EN 301 549 v4.1.1 Clause 9.7 & W3C COGA Objective 8) — zero third-party JS overlays.",
+    "Permanent Lexend typography + first-party native CSS design-token preferences (WCAG 1.4.12 Expanded Spacing & High Contrast) honoring OS prefers-reduced-motion and prefers-contrast (EN 301 549 v4.1.1 Clause 9.7 & W3C COGA Objective 8) — zero third-party JS overlays.",
   links: {
     email: "francois@localmarkethub.ca",
     mailto: "mailto:francois@localmarkethub.ca",
     linkedinUrl: "https://www.linkedin.com/in/francois-f",
-    linkedinLabel: "Career Background on LinkedIn",
+    linkedinLabel: "LinkedIn",
     githubUrl: "https://github.com/localhubmarket-afk",
     githubLabel: "GitHub",
     pressEnPath: "/press",
     pressFrPath: "/fr/presse",
   },
   complianceStatement:
-    "Engineered to WCAG 2.2 Level AA baselines (self-assessed VPAT 2.5Rev INT methodology): 3px #005fcc focus rings, >= 44x44px interactive targets, keyboard-complete navigation, and first-party native CSS preferences honoring OS prefers-reduced-motion and prefers-contrast (EN 301 549 v4.1.1 Clause 9.7).",
+    "Engineered to WCAG 2.2 Level AA baselines (self-assessed VPAT 2.5Rev INT methodology): permanent Lexend sans-serif typography in rem units, 3px #005fcc focus rings, >= 44x44px interactive targets, WCAG 1.4.12 Expanded Spacing toggle, and first-party native CSS preferences honoring OS prefers-reduced-motion and prefers-contrast (EN 301 549 v4.1.1 Clause 9.7).",
 };
 
 export const signalFirewallCards: readonly SignalFirewallCard[] = [
@@ -228,23 +228,8 @@ export const signalFirewallCards: readonly SignalFirewallCard[] = [
     ],
   },
   {
-    id: "firewall-employers",
-    code: "ROUTE 03",
-    audience: "For Employers & Advisory",
-    boundaryNote: "Off-Hub Career History",
-    summary:
-      "This portfolio indexes shipped systems rather than employment timelines. Review 10+ years of B2B operations and retail P&L leadership on LinkedIn.",
-    links: [
-      {
-        label: "Career Background on LinkedIn",
-        href: "https://www.linkedin.com/in/francois-f",
-        external: true,
-      },
-    ],
-  },
-  {
     id: "firewall-community",
-    code: "ROUTE 04",
+    code: "ROUTE 03",
     audience: "Open Source & Community",
     boundaryNote: "Public R&D & Independent BC Non-Profit",
     summary:
@@ -304,7 +289,7 @@ export const systemsData: readonly SystemProject[] = [
     verifiedHighlights: [
       "Digitizes 1-click insurance and municipal permit verification with human sign-off and zero personal ID retention.",
       "Provides live English and French bilingual controls alongside 100% Canadian-hosted data residency.",
-      "Ships first-party WCAG 2.2 Level AA preference controls including contrast themes, text scaling up to 200%, dyslexia font, reading guide ruler, and Read Aloud audio.",
+      "Ships first-party WCAG 2.2 Level AA preference controls including contrast themes, text scaling up to 200%, expanded text spacing, reading guide ruler, and Read Aloud audio.",
     ],
   },
   {
@@ -345,7 +330,7 @@ export const systemsData: readonly SystemProject[] = [
     verifiedHighlights: [
       "Replaces mental plate and timer arithmetic with explicit plus-minus steppers and >= 48x48px motor targets.",
       "Tracks rolling 30-day consistency with zero punitive streak resets and 1-tap low-energy rest swaps.",
-      "Delivers Grade 6–8 captioned slow-motion form guides, sensory-calm low-saturation mode, and first-party dyslexia typography.",
+      "Delivers Grade 6–8 captioned slow-motion form guides, sensory-calm low-saturation mode, and clean sans-serif spacing tokens.",
     ],
   },
   {

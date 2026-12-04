@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-lexend), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
 :root {
   --bg-surface: #f9f9f7;
   --text-primary: #1a1a1a;
@@ -11,7 +16,12 @@
   --border-interactive: #6e6e68;
   --accent-subtle: #e7f0fb;
   --edge-muted: #b5b5ae;
-  --font-active: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-active: var(--font-lexend), system-ui, -apple-system, sans-serif;
+  --body-font-size: 1rem;
+  --body-line-height: 1.5;
+  --body-letter-spacing: normal;
+  --body-word-spacing: normal;
+  --paragraph-spacing: 2em;
 }
 
 @media (prefers-contrast: more) {
@@ -42,10 +52,11 @@ html[data-contrast="high"] {
   --edge-muted: #595959;
 }
 
-html[data-font="dyslexic"] {
-  --font-active: var(--font-dyslexic), system-ui, -apple-system, sans-serif;
-  letter-spacing: 0.014em;
-  word-spacing: 0.05em;
+html[data-spacing="expanded"] {
+  --body-line-height: 1.65;
+  --body-letter-spacing: 0.12em;
+  --body-word-spacing: 0.16em;
+  --paragraph-spacing: 2em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -58,12 +69,36 @@ body {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   font-family: var(--font-active);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--body-font-size);
+  font-style: normal;
+  text-align: left;
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+  word-spacing: var(--body-word-spacing);
 }
 
 p {
-  margin-bottom: 2em;
+  max-width: 65ch;
+  margin-bottom: var(--paragraph-spacing);
+  font-style: normal;
+  text-align: left;
+}
+
+html[data-spacing="expanded"] p,
+html[data-spacing="expanded"] li,
+html[data-spacing="expanded"] dd,
+html[data-spacing="expanded"] dt,
+html[data-spacing="expanded"] label,
+html[data-spacing="expanded"] td,
+html[data-spacing="expanded"] th,
+html[data-spacing="expanded"] div,
+html[data-spacing="expanded"] span,
+html[data-spacing="expanded"] a,
+html[data-spacing="expanded"] button {
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+  word-spacing: var(--body-word-spacing);
+  overflow-wrap: break-word;
 }
 
 :focus-visible {

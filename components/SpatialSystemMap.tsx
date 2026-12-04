@@ -141,7 +141,7 @@ export function SpatialSystemMap() {
           <div
             role="group"
             aria-label="System map display mode"
-            className="inline-grid grid-cols-2 border border-[var(--border-interactive)] bg-[var(--surface-elevated)] self-start lg:self-auto w-full sm:w-auto"
+            className="grid grid-cols-1 min-[480px]:inline-grid min-[480px]:grid-cols-2 border border-[var(--border-interactive)] bg-[var(--surface-elevated)] self-start lg:self-auto w-full sm:w-auto"
           >
             <button
               type="button"
@@ -165,7 +165,7 @@ export function SpatialSystemMap() {
                   ? undefined
                   : effectiveMode === "list"
               }
-              className="toggle-seg-btn inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-4 text-xs sm:text-sm border-l border-[var(--border-interactive)] transition-colors cursor-pointer"
+              className="toggle-seg-btn inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-4 text-xs sm:text-sm border-t min-[480px]:border-t-0 min-[480px]:border-l border-[var(--border-interactive)] transition-colors cursor-pointer"
             >
               Structured List View
             </button>
@@ -178,7 +178,7 @@ export function SpatialSystemMap() {
             {/* VISUAL MAP VIEW (Desktop default via CSS hidden md:block, scrollable container if manually opened on narrow mobile) */}
             <div className={mapWrapperVisibility}>
               <div className="w-full overflow-x-auto border border-[var(--border-card)] bg-[var(--surface-elevated)]">
-                <div className="relative min-w-[740px] h-[620px] blueprint-grid select-none">
+                <div className="relative min-w-[820px] h-[700px] blueprint-grid select-none">
                   {/* Cluster Architectural Zone Labels */}
                   <div
                     aria-hidden="true"
@@ -256,8 +256,8 @@ export function SpatialSystemMap() {
                           left: `${node.xPercent}%`,
                           top: `${node.yPercent}%`,
                         }}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 min-h-[50px] min-w-[44px] text-left px-3 py-2 border transition-all cursor-pointer ${
-                          isCore ? "w-[228px]" : "w-[192px]"
+                        className={`absolute -translate-x-1/2 -translate-y-1/2 min-h-[52px] min-w-[44px] text-left px-3 py-2 border transition-all cursor-pointer ${
+                          isCore ? "w-[244px]" : "w-[208px]"
                         } ${
                           isSelected
                             ? "z-20 bg-[var(--accent-subtle)] border-2 border-[var(--accent-focus)] text-[var(--text-primary)] shadow-sm"
@@ -266,7 +266,7 @@ export function SpatialSystemMap() {
                               : "z-10 bg-[var(--bg-surface)] border border-[var(--border-card)] text-[var(--text-secondary)] opacity-75 hover:opacity-100 hover:border-[var(--border-interactive)]"
                         }`}
                       >
-                        <span className="flex items-center justify-between gap-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)] mb-0.5">
+                        <span className="flex items-center justify-between gap-1 font-mono text-[0.625rem] uppercase tracking-wider text-[var(--text-secondary)] mb-0.5">
                           <span>{CLUSTER_ACCENT_LABELS[node.cluster]}</span>
                           {isSelected && (
                             <span className="text-[var(--accent-focus)] font-bold">
@@ -277,7 +277,7 @@ export function SpatialSystemMap() {
                         <span className="block text-xs font-semibold leading-snug text-[var(--text-primary)]">
                           {node.label}
                         </span>
-                        <span className="block text-[11px] leading-tight text-[var(--text-secondary)] mt-0.5 truncate">
+                        <span className="block text-[0.6875rem] leading-snug text-[var(--text-secondary)] mt-0.5 whitespace-normal">
                           {node.shortTag}
                         </span>
                       </button>

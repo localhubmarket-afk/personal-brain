@@ -10,11 +10,11 @@ interface HeaderBarProps {
   activeRoute?: HeaderRouteContext;
 }
 
-const FONT_STORAGE_KEY = "pb-dyslexic-font";
+const SPACING_STORAGE_KEY = "pb-expanded-spacing";
 const CONTRAST_STORAGE_KEY = "pb-high-contrast";
 const PREFS_CHANGE_EVENT = "pb-prefs-change";
 
-let memoryFontFallback = false;
+let memorySpacingFallback = false;
 let memoryContrastFallback: "auto" | "high" | "standard" = "auto";
 
 function subscribePrefs(onStoreChange: () => void): () => void {
@@ -29,16 +29,16 @@ function subscribePrefs(onStoreChange: () => void): () => void {
   };
 }
 
-function getFontSnapshot(): boolean {
+function getSpacingSnapshot(): boolean {
   try {
-    const raw = window.localStorage.getItem(FONT_STORAGE_KEY);
+    const raw = window.localStorage.getItem(SPACING_STORAGE_KEY);
     if (raw !== null) {
       return raw === "true";
     }
   } catch {
     // Fall back to in-memory toggle state if storage is unavailable
   }
-  return memoryFontFallback;
+  return memorySpacingFallback;
 }
 
 function getContrastSnapshot(): boolean {
@@ -68,9 +68,9 @@ function getServerFalseSnapshot(): boolean {
 export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
   const isFrench = activeRoute === "press-fr";
 
-  const dyslexicFont = useSyncExternalStore(
+  const expandedSpacing = useSyncExternalStore(
     subscribePrefs,
-    getFontSnapshot,
+    getSpacingSnapshot,
     getServerFalseSnapshot
   );
   const highContrast = useSyncExternalStore(
@@ -80,12 +80,12 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
   );
 
   useEffect(() => {
-    if (dyslexicFont) {
-      document.documentElement.dataset.font = "dyslexic";
+    if (expandedSpacing) {
+      document.documentElement.dataset.spacing = "expanded";
     } else {
-      delete document.documentElement.dataset.font;
+      delete document.documentElement.dataset.spacing;
     }
-  }, [dyslexicFont]);
+  }, [expandedSpacing]);
 
   useEffect(() => {
     if (highContrast) {
@@ -95,11 +95,11 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
     }
   }, [highContrast]);
 
-  function toggleDyslexicFont() {
-    const next = !dyslexicFont;
-    memoryFontFallback = next;
+  function toggleExpandedSpacing() {
+    const next = !expandedSpacing;
+    memorySpacingFallback = next;
     try {
-      window.localStorage.setItem(FONT_STORAGE_KEY, String(next));
+      window.localStorage.setItem(SPACING_STORAGE_KEY, String(next));
     } catch {
       // Ignore storage write errors
     }
@@ -149,9 +149,9 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
   return (
     <header className="relative md:sticky md:top-0 z-30 w-full bg-[var(--bg-surface)] border-b border-[var(--border-card)]">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-3">
-        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex flex-col gap-3 xl:flex-row xl:flex-wrap xl:items-center xl:justify-between">
           {/* Brand & mobile primary CTA row */}
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/"
               className="inline-flex min-h-[44px] min-w-[44px] flex-col justify-center pr-2"
@@ -192,7 +192,7 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
                     key={item.href}
                     href={item.href}
                     aria-current={isOnPressPage ? "page" : undefined}
-                    className={`${isLastOdd ? "col-span-2 sm:col-span-1" : ""} inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-sm font-medium text-[var(--text-primary)] border transition-colors ${activeHighlight}`}
+                    className={`${isLastOdd ? "col-span-2 sm:col-span-1" : ""} inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-center text-sm font-medium text-[var(--text-primary)] border transition-colors ${activeHighlight}`}
                   >
                     {item.label}
                   </Link>
@@ -203,7 +203,7 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-card)] sm:border-transparent hover:border-[var(--border-interactive)] hover:bg-[var(--surface-muted)] transition-colors"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-center text-sm font-medium text-[var(--text-primary)] border border-[var(--border-card)] sm:border-transparent hover:border-[var(--border-interactive)] hover:bg-[var(--surface-muted)] transition-colors"
                 >
                   {item.label}
                 </a>
@@ -216,19 +216,19 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
             role="group"
             aria-label={
               isFrench
-                ? "Préférences natives CSS de lecture et contraste"
-                : "First-party CSS reading and contrast preferences"
+                ? "Préférences natives CSS d'espacement et contraste"
+                : "First-party CSS spacing and contrast preferences"
             }
             aria-describedby="first-party-css-disclosure"
-            className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center"
+            className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center"
           >
             <button
               type="button"
-              onClick={toggleDyslexicFont}
-              aria-pressed={dyslexicFont}
+              onClick={toggleExpandedSpacing}
+              aria-pressed={expandedSpacing}
               title={identityData.firstPartyPreferenceNote}
-              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 px-3 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
-                dyslexicFont
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 px-3 py-1.5 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
+                expandedSpacing
                   ? "bg-[var(--accent-subtle)] text-[var(--text-primary)] border-[var(--accent-focus)] font-semibold"
                   : "bg-[var(--surface-elevated)] text-[var(--text-primary)] border-[var(--border-interactive)] hover:bg-[var(--surface-muted)]"
               }`}
@@ -237,17 +237,19 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
                 aria-hidden="true"
                 className="font-mono text-xs px-1.5 py-0.5 border border-current leading-none"
               >
-                Aa
+                ↔
               </span>
-              <span>{isFrench ? "Police dyslexie" : "Dyslexic Font"}</span>
+              <span>
+                {isFrench ? "Espacement élargi" : "Expanded Spacing"}
+              </span>
               <span className="sr-only">
-                {dyslexicFont ? "(Active)" : "(Inactive)"}
+                {expandedSpacing ? "(Active)" : "(Inactive)"}
               </span>
               <span
                 aria-hidden="true"
-                className="font-mono text-[11px] uppercase"
+                className="font-mono text-[0.6875rem] uppercase"
               >
-                {dyslexicFont ? "ON" : "OFF"}
+                {expandedSpacing ? "ON" : "OFF"}
               </span>
             </button>
 
@@ -256,7 +258,7 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
               onClick={toggleHighContrast}
               aria-pressed={highContrast}
               title={identityData.firstPartyPreferenceNote}
-              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 px-3 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 px-3 py-1.5 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
                 highContrast
                   ? "bg-[var(--text-primary)] text-[var(--bg-surface)] border-[var(--text-primary)] font-semibold"
                   : "bg-[var(--surface-elevated)] text-[var(--text-primary)] border-[var(--border-interactive)] hover:bg-[var(--surface-muted)]"
@@ -264,7 +266,7 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
             >
               <span
                 aria-hidden="true"
-                className="inline-block h-3 w-3 rounded-full border border-current bg-current"
+                className="inline-block h-3 w-3 rounded-full border border-current bg-current shrink-0"
               />
               <span>{isFrench ? "Contraste élevé" : "High Contrast"}</span>
               <span className="sr-only">
@@ -272,7 +274,7 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
               </span>
               <span
                 aria-hidden="true"
-                className="font-mono text-[11px] uppercase"
+                className="font-mono text-[0.6875rem] uppercase"
               >
                 {highContrast ? "ON" : "OFF"}
               </span>
@@ -290,10 +292,10 @@ export function HeaderBar({ activeRoute = "home" }: HeaderBarProps) {
         {/* First-Party Native CSS Preference Disclosure (EN 301 549 v4.1.1 Clause 9.7 & W3C COGA Objective 8) */}
         <div
           id="first-party-css-disclosure"
-          className="mt-2 pt-2 border-t border-[var(--border-card)] font-mono text-[11px] text-[var(--text-secondary)] leading-snug"
+          className="mt-2 pt-2 border-t border-[var(--border-card)] font-mono text-[0.6875rem] text-[var(--text-secondary)] leading-snug"
         >
           {isFrench
-            ? "Préférences natives CSS de première partie respectant prefers-reduced-motion et prefers-contrast du système (EN 301 549 v4.1.1 clause 9.7 et W3C COGA objectif 8) — aucune surcouche JavaScript tierce."
+            ? "Typographie Lexend permanente et préférences natives CSS de première partie (espacement WCAG 1.4.12 et contraste élevé) respectant prefers-reduced-motion et prefers-contrast (EN 301 549 v4.1.1 clause 9.7 et W3C COGA objectif 8) — aucune surcouche JavaScript tierce."
             : identityData.firstPartyPreferenceNote}
         </div>
       </div>
