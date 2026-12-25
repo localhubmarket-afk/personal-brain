@@ -6,67 +6,55 @@ export function MissionHero() {
     <section
       id="mission"
       aria-labelledby="mission-heading"
-      className="scroll-mt-24 border-b border-[var(--border-card)] blueprint-grid"
+      className="scroll-mt-24 border-b border-[var(--border-card)] bg-[var(--bg-surface)]"
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
-        <div className="max-w-5xl bg-[var(--bg-surface)] border border-[var(--border-card)] p-6 sm:p-10 lg:p-12">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-card)] pb-3 font-mono text-xs uppercase tracking-widest text-[var(--text-secondary)]">
-            <span>01 / SIGNAL-FIREWALLED SYSTEMS HUB</span>
-            <span>VANCOUVER, BC • PT / UTC-8 • EN / FR</span>
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="max-w-4xl">
+          <div className="mb-4 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--accent-terracotta)]">
+            {identityData.heroEyebrow}
           </div>
 
           <h1
             id="mission-heading"
-            className="text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[var(--text-primary)] leading-[1.14] mb-4"
+            className="text-3xl sm:text-5xl lg:text-[3.375rem] font-bold tracking-tight text-[var(--text-primary)] leading-[1.12] mb-5"
           >
             {identityData.heroHeadline}
           </h1>
 
-          <div className="text-base sm:text-xl font-medium text-[var(--text-primary)] leading-snug mb-6 max-w-[65ch]">
+          <div className="text-xl sm:text-2xl font-medium text-[var(--text-primary)] leading-[1.45] mb-5 max-w-[60ch]">
             {identityData.heroSubheadline}
           </div>
 
-          <p className="max-w-[65ch] text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-            {identityData.heroThesisSentences.join(" ")}
+          <p className="text-[1.125rem] text-[var(--text-secondary)] leading-[1.6] max-w-[65ch]">
+            {identityData.heroLead}
           </p>
 
-          <ul
-            aria-label="Core architectural standards"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-6"
-          >
-            {identityData.heroChips.map((chip, index) => (
-              <li
-                key={chip}
-                className="flex items-center gap-2.5 border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-xs text-[var(--accent-focus)] font-bold shrink-0"
-                >
-                  0{index + 1}
-                </span>
-                <span>{chip}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border-card)]">
+          <div className="flex flex-wrap items-center gap-3 pt-7 mt-7 border-t border-[var(--border-card)]">
             <a
-              href="#system-map"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-4 text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-surface)] border border-[var(--text-primary)] hover:opacity-90 transition-opacity"
+              href="#systems"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-5 py-2.5 text-sm sm:text-base font-semibold bg-[var(--accent-focus)] text-[#FFFFFF] border border-[var(--accent-focus)] hover:opacity-90 transition-opacity"
             >
-              Inspect Spatial System Map ↓
+              Inspect Shipped Systems ↓
             </a>
+
+            <Link
+              href="/map"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-4 py-2.5 text-sm sm:text-base font-semibold bg-[var(--surface-sand)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
+            >
+              <span>Explore System Map</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+
             <Link
               href="/press"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-4 text-sm font-semibold bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:bg-[var(--surface-muted)] transition-colors"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-4 py-2.5 text-sm sm:text-base font-semibold bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:bg-[var(--surface-sand)] transition-colors"
             >
               <span>Press Kit (EN / FR)</span>
-              <span aria-hidden="true" className="font-mono text-xs">
-                →
-              </span>
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
+
+          {/* PHASE 2 ASSET SLOT 1/5: Hero Editorial Portrait (4:5 AVIF/WebP <= 85KB, fetchpriority="high") mounts in right-hand editorial column once uploaded to public/images/ */}
         </div>
       </div>
     </section>

@@ -344,6 +344,7 @@ export function PressKitView({ content }: PressKitViewProps) {
         </ul>
 
         <div className="flex flex-wrap items-center gap-3">
+          {/* PHASE 2 ASSET SLOT: Editorial Portrait & Product Screenshot Bundle mounts at /press/francois-forestier-press-kit.zip once uploaded to public/press/ */}
           <span
             aria-disabled="true"
             className="inline-flex min-h-[44px] items-center px-4 py-2 font-mono text-xs text-[var(--text-secondary)] bg-[var(--bg-surface)] border border-dashed border-[var(--border-interactive)]"
@@ -354,7 +355,7 @@ export function PressKitView({ content }: PressKitViewProps) {
 
           <a
             href={content.assetPackSection.requestMailto}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-surface)] border border-[var(--text-primary)] hover:opacity-90 transition-opacity"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold bg-[var(--accent-focus)] text-[#FFFFFF] border border-[var(--accent-focus)] hover:opacity-90 transition-opacity"
           >
             {content.assetPackSection.requestLabel}
           </a>

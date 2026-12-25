@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   brainClusters,
@@ -42,8 +43,7 @@ export function SpatialSystemMap() {
     return map;
   }, []);
 
-  const selectedNode =
-    nodeMap.get(selectedNodeId) ?? brainNodes[0];
+  const selectedNode = nodeMap.get(selectedNodeId) ?? brainNodes[0];
 
   const connectedNodeIds = useMemo(() => {
     const ids = new Set<string>([selectedNode.id]);
@@ -118,24 +118,24 @@ export function SpatialSystemMap() {
       aria-labelledby="system-map-heading"
       className="scroll-mt-24 border-b border-[var(--border-card)]"
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {/* Section Header + Segmented View Toggle */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-8 pb-6 border-b border-[var(--border-card)]">
           <div>
-            <div className="font-mono text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-2">
-              02 / INTERACTIVE PERSONAL BRAIN ARCHITECTURE
+            <div className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--accent-terracotta)] mb-2">
+              Interactive Architecture Reference (/map)
             </div>
-            <h2
+            <h1
               id="system-map-heading"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-2"
+              className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-2"
             >
               Spatial System Map
-            </h2>
-            <div className="max-w-2xl text-sm sm:text-base text-[var(--text-secondary)]">
+            </h1>
+            <p className="max-w-[65ch] text-[1.125rem] text-[var(--text-secondary)] leading-[1.6]">
               Select any node to trace how WCAG 2.2 standards, live deployments,
-              and technical infrastructure connect to one disability access
+              and technical infrastructure connect to one economic access
               mission.
-            </div>
+            </p>
           </div>
 
           <div
@@ -175,9 +175,9 @@ export function SpatialSystemMap() {
         {/* Main 12-column workspace: Map or List (8 cols) + Synchronized Inspector (4 cols) */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           <div className="xl:col-span-8 min-w-0">
-            {/* VISUAL MAP VIEW (Desktop default via CSS hidden md:block, scrollable container if manually opened on narrow mobile) */}
+            {/* VISUAL MAP VIEW */}
             <div className={mapWrapperVisibility}>
-              <div className="w-full overflow-x-auto border border-[var(--border-card)] bg-[var(--surface-elevated)]">
+              <div className="w-full overflow-x-auto border border-[var(--border-card)] bg-[var(--surface-sand)]">
                 <div className="relative min-w-[820px] h-[700px] blueprint-grid select-none">
                   {/* Cluster Architectural Zone Labels */}
                   <div
@@ -234,7 +234,7 @@ export function SpatialSystemMap() {
                           }
                           strokeWidth={isDirect ? 2.5 : 1.1}
                           strokeDasharray={isDirect ? undefined : "4 4"}
-                          opacity={isDirect ? 1 : 0.32}
+                          opacity={isDirect ? 1 : 0.42}
                         />
                       );
                     })}
@@ -262,8 +262,8 @@ export function SpatialSystemMap() {
                           isSelected
                             ? "z-20 bg-[var(--accent-subtle)] border-2 border-[var(--accent-focus)] text-[var(--text-primary)] shadow-sm"
                             : isConnected
-                              ? "z-10 bg-[var(--surface-elevated)] border border-[var(--text-primary)] text-[var(--text-primary)]"
-                              : "z-10 bg-[var(--bg-surface)] border border-[var(--border-card)] text-[var(--text-secondary)] opacity-75 hover:opacity-100 hover:border-[var(--border-interactive)]"
+                              ? "z-10 bg-[var(--bg-surface)] border border-[var(--text-primary)] text-[var(--text-primary)]"
+                              : "z-10 bg-[var(--bg-surface)] border border-[var(--border-card)] text-[var(--text-secondary)] opacity-85 hover:opacity-100 hover:border-[var(--accent-focus)]"
                         }`}
                       >
                         <span className="flex items-center justify-between gap-1 font-mono text-[0.625rem] uppercase tracking-wider text-[var(--text-secondary)] mb-0.5">
@@ -302,7 +302,7 @@ export function SpatialSystemMap() {
               </div>
             </div>
 
-            {/* STRUCTURED LIST VIEW (Mobile default via CSS block md:hidden — zero flash, zero pinch-to-zoom) */}
+            {/* STRUCTURED LIST VIEW (Mobile default via CSS block md:hidden) */}
             <div className={listWrapperVisibility}>
               <div className="space-y-4">
                 {brainClusters.map((cluster) => {
@@ -312,16 +312,16 @@ export function SpatialSystemMap() {
                   return (
                     <div
                       key={cluster.id}
-                      className="border border-[var(--border-card)] bg-[var(--surface-elevated)] p-4 sm:p-5"
+                      className="border border-[var(--border-card)] bg-[var(--surface-sand)] p-4 sm:p-5"
                     >
                       <div className="border-b border-[var(--border-card)] pb-2.5 mb-3">
                         <div className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
                           {cluster.code}
                         </div>
-                        <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                        <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">
                           {cluster.title}
-                        </h3>
-                        <div className="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
+                        </h2>
+                        <div className="text-sm text-[var(--text-secondary)] mt-0.5">
                           {cluster.summary}
                         </div>
                       </div>
@@ -341,7 +341,7 @@ export function SpatialSystemMap() {
                                   ? "bg-[var(--accent-subtle)] border-2 border-[var(--accent-focus)]"
                                   : isConnected
                                     ? "bg-[var(--bg-surface)] border border-[var(--border-interactive)]"
-                                    : "bg-[var(--surface-elevated)] border border-[var(--border-card)] hover:border-[var(--border-interactive)]"
+                                    : "bg-[var(--bg-surface)] border border-[var(--border-card)] hover:border-[var(--accent-focus)]"
                               }`}
                             >
                               <div className="flex items-center justify-between gap-2">
@@ -373,7 +373,7 @@ export function SpatialSystemMap() {
             ref={inspectorRef}
             aria-label="Selected node details"
             aria-live="polite"
-            className="xl:col-span-4 xl:sticky xl:top-24 border border-[var(--border-card)] bg-[var(--surface-elevated)] p-5 sm:p-6"
+            className="xl:col-span-4 xl:sticky xl:top-24 border border-[var(--border-card)] bg-[var(--surface-sand)] p-5 sm:p-6"
           >
             <div className="flex items-center justify-between gap-2 border-b border-[var(--border-card)] pb-3 mb-4">
               <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-focus)] font-bold">
@@ -384,9 +384,9 @@ export function SpatialSystemMap() {
               </span>
             </div>
 
-            <h3 className="text-xl font-bold text-[var(--text-primary)] leading-snug mb-1">
+            <h2 className="text-xl font-bold text-[var(--text-primary)] leading-snug mb-1">
               {selectedNode.label}
-            </h3>
+            </h2>
             <div className="font-mono text-xs text-[var(--text-secondary)] mb-5">
               {selectedNode.shortTag}
             </div>
@@ -437,15 +437,15 @@ export function SpatialSystemMap() {
                       </span>
                     </a>
                   ) : selectedNode.id === "tech-gemini" ? (
-                    <a
-                      href="#ask-the-brain"
+                    <Link
+                      href="/#ask-the-brain"
                       className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
                     >
                       <span>{selectedNode.liveProofLabel}</span>
                       <span aria-hidden="true" className="font-mono">
-                        ↓
+                        →
                       </span>
-                    </a>
+                    </Link>
                   ) : (
                     <span className="inline-block font-mono text-xs text-[var(--text-secondary)] bg-[var(--bg-surface)] border border-[var(--border-card)] px-2.5 py-1.5">
                       {selectedNode.liveProofLabel}

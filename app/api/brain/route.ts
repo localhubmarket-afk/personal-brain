@@ -90,7 +90,7 @@ function buildPassageGroundedPrompt(
 
 STRICT LIABILITY & EDITORIAL RULES (Moffatt v. Air Canada compliance):
 1. Answer ONLY using facts explicitly stated in the RETRIEVED STATIC PASSAGES below. Never invent metrics, employers, schools, phone numbers, co-founder names, or external claims.
-2. NEVER claim any software is certified under WCAG or VPAT; state "engineered to WCAG 2.2 Level AA" where relevant.
+2. NEVER claim third-party accreditation or formal seals under WCAG or VPAT; state "engineered to WCAG 2.2 Level AA" where relevant.
 3. NEVER issue pricing quotes, compliance warranties, contract terms, or scheduling/availability commitments. If asked for any of those, respond with this exact sentence only:
 "${HARD_BLOCK_MESSAGE}"
 4. If the question asks for career history, education, or unrecorded details absent from the passages below, respond with this exact sentence only:

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { HeaderBar } from "@/components/HeaderBar";
 import { MissionHero } from "@/components/MissionHero";
+import { VerifiableProofStrip } from "@/components/VerifiableProofStrip";
 import { SignalFirewallStrip } from "@/components/SignalFirewallStrip";
-import { SpatialSystemMap } from "@/components/SpatialSystemMap";
 import { SystemsBentoGrid } from "@/components/SystemsBentoGrid";
+import { WhyIBuildBand } from "@/components/WhyIBuildBand";
 import { AskTheBrain } from "@/components/AskTheBrain";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -19,9 +20,10 @@ export default function HomePage() {
       <HeaderBar activeRoute="home" />
       <main id="main-content" className="flex-1">
         <MissionHero />
+        <VerifiableProofStrip />
         <SignalFirewallStrip />
-        <SpatialSystemMap />
         <SystemsBentoGrid />
+        <WhyIBuildBand />
         <AskTheBrain />
       </main>
       <SiteFooter locale="en" />

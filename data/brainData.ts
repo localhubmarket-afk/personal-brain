@@ -5,6 +5,7 @@ export interface PublicLinks {
   linkedinLabel: string;
   githubUrl: string;
   githubLabel: string;
+  mapPath: string;
   pressEnPath: string;
   pressFrPath: string;
 }
@@ -18,13 +19,27 @@ export interface IdentityProfile {
   languages: readonly [string, string];
   missionStatement: string;
   dyslexiaAdvantageStatement: string;
+  heroEyebrow: string;
   heroHeadline: string;
   heroSubheadline: string;
-  heroThesisSentences: readonly [string, string, string];
-  heroChips: readonly [string, string, string, string];
+  heroLead: string;
+  wcagShortLabel: string;
+  accessibilityReportHref: string;
   firstPartyPreferenceNote: string;
   links: PublicLinks;
   complianceStatement: string;
+}
+
+export interface VerifiableProofItem {
+  id: string;
+  metric: string;
+  detail: string;
+}
+
+export interface WhyIBuildContent {
+  eyebrow: string;
+  heading: string;
+  paragraphs: readonly [string, string, string];
 }
 
 export interface FirewallRouteLink {
@@ -59,17 +74,18 @@ export interface SystemProject {
   name: string;
   category: string;
   governanceBadge?: string;
+  isNonProfit?: boolean;
   bentoSpan: "wide" | "compact";
   diagramId: SystemDiagramId;
-  roleInMission: string;
-  barrierRemoved: string;
-  scope: string;
+  plainOutcome: string;
+  plainHighlights: readonly string[];
+  wcagShortLabel: string;
+  accessibilityReportHref: string;
   architecture: readonly string[];
-  wcagStandard: string;
+  statutorySpecs: readonly string[];
   verificationSlot?: string;
   statusLabel: string;
   proofLinks: readonly ProofLink[];
-  verifiedHighlights: readonly string[];
 }
 
 export interface RegulatoryCatalyst {
@@ -152,26 +168,21 @@ export const identityData: IdentityProfile = {
   timeZone: "Pacific Time (PT / UTC-8)",
   languages: ["English (Bilingual)", "French (Bilingual)"],
   missionStatement:
-    "Inaccessible software excludes people with disabilities from full economic participation. I engineer WCAG 2.2 Level AA systems, W3C COGA cognitive workflows, and zero-PII AI that lower cognitive load across commercial, municipal, cultural, and consumer infrastructure.",
+    "Inaccessible software excludes people with disabilities from economic participation. After ten years in commercial and field operations, I engineer civic, commercial, and consumer systems that remove cognitive friction and fragile overlays.",
   dyslexiaAdvantageStatement:
     "Dyslexia forced me to treat dense forms as systems defects; I engineer cognitive load out of municipal and consumer software.",
+  heroEyebrow:
+    "Principal Accessibility Systems Architect & Commercial Operator • Vancouver, BC (EN / FR)",
   heroHeadline:
-    "Principal Accessibility Systems Architect & Commercial Operator",
+    "Simple civic and business software that does not lock people out.",
   heroSubheadline:
-    "Engineering WCAG 2.2 Level AA infrastructure, W3C COGA cognitive accessibility, and zero-PII AI across municipal, commercial, and consumer systems.",
-  heroThesisSentences: [
-    "Local Market Hub, 7am-gym-app, and WestPacific LOCAL ART demonstrate shipped WCAG 2.2 Level AA architecture across sovereign GovTech, consumer health, and non-profit community infrastructure.",
-    "Dyslexia forced me to treat dense forms as systems defects; I engineer cognitive load out of municipal and consumer software.",
-    "Permanent Lexend typography, first-party CSS spacing and contrast tokens, spatial UI mapping, and static-grounded AI replace fragile third-party overlays with durable economic access.",
-  ],
-  heroChips: [
-    "Engineered to WCAG 2.2 AA",
-    "W3C COGA + EN 301 549 v4.1.1",
-    "3 Live Systems",
-    "Vancouver, BC — EN / FR",
-  ],
+    "After ten years in commercial and field operations, I turn Canadian and European accessibility rules into fast tools anyone can finish on a phone.",
+  heroLead:
+    "Dense forms, manual math, and fragile third-party overlays shut capable vendors, workers, and residents out of daily participation. Every system below replaces paperwork friction with clear steps, generous spacing, and verifiable data boundaries.",
+  wcagShortLabel: "WCAG 2.2 AA — Self-Assessed (Nov 2026)",
+  accessibilityReportHref: "/press#audit-datasets",
   firstPartyPreferenceNote:
-    "Permanent Lexend typography + first-party native CSS design-token preferences (WCAG 1.4.12 Expanded Spacing & High Contrast) honoring OS prefers-reduced-motion and prefers-contrast (EN 301 549 v4.1.1 Clause 9.7 & W3C COGA Objective 8) — zero third-party JS overlays.",
+    "Source Serif 4 + permanent Lexend typography + first-party native CSS design-token preferences (WCAG 1.4.12 Expanded Spacing & High Contrast) honoring OS prefers-reduced-motion and prefers-contrast (EN 301 549 v4.1.1 Clause 9.7 & W3C COGA Objective 8) — zero third-party JS overlays.",
   links: {
     email: "francois@localmarkethub.ca",
     mailto: "mailto:francois@localmarkethub.ca",
@@ -179,21 +190,53 @@ export const identityData: IdentityProfile = {
     linkedinLabel: "LinkedIn",
     githubUrl: "https://github.com/localhubmarket-afk",
     githubLabel: "GitHub",
+    mapPath: "/map",
     pressEnPath: "/press",
     pressFrPath: "/fr/presse",
   },
   complianceStatement:
-    "Engineered to WCAG 2.2 Level AA baselines (self-assessed VPAT 2.5Rev INT methodology): permanent Lexend sans-serif typography in rem units, 3px #005fcc focus rings, >= 44x44px interactive targets, WCAG 1.4.12 Expanded Spacing toggle, and first-party native CSS preferences honoring OS prefers-reduced-motion and prefers-contrast (EN 301 549 v4.1.1 Clause 9.7).",
+    "Engineered to WCAG 2.2 Level AA baselines (self-assessed VPAT 2.5Rev INT methodology): Source Serif 4 display headings, permanent Lexend body typography at 1.125rem (18px), 3px #145199 focus rings, >= 44x44px interactive targets, WCAG 1.4.12 Expanded Spacing toggle, and first-party native CSS preferences honoring OS prefers-reduced-motion and prefers-contrast (EN 301 549 v4.1.1 Clause 9.7).",
+};
+
+export const verifiableProofItems: readonly VerifiableProofItem[] = [
+  {
+    id: "proof-operations",
+    metric: "10+ years in commercial and field operations",
+    detail:
+      "Operational P&L, vendor coordination, and field workflow execution before building civic and consumer software.",
+  },
+  {
+    id: "proof-deployments",
+    metric: "3 live accessible deployments",
+    detail:
+      "Production systems across municipal market permitting, open-source cognitive fitness, and community arts.",
+  },
+  {
+    id: "proof-lmh-pipeline",
+    metric: "Local Market Hub V1 deployed — Alpha 3 pilot pipeline converted",
+    detail:
+      "Sovereign Canadian permitting and vendor compliance platform calibrated for municipal direct-award procurement.",
+  },
+];
+
+export const whyIBuildData: WhyIBuildContent = {
+  eyebrow: "Operational Origin & Usability Diagnostic",
+  heading: "Why I Build This",
+  paragraphs: [
+    "My grandfather farmed with dyslexia, and I am dyslexic too. For more than ten years, I led commercial and field operations where capable tradespeople, vendors, and staff lost hours to dense paperwork and confusing software.",
+    "Dyslexia forced me to treat dense forms as systems defects rather than user errors. When a capable operator gets stuck on a municipal permit or daily tool, the interface is broken. Clear steps, plain words, and generous spacing fix the workflow for everyone.",
+    "Today I engineer cognitive load out of municipal, commercial, and consumer software from Vancouver, BC. Each system uses native CSS preferences, verifiable data boundaries, and human sign-off so more people can work, trade, and participate online.",
+  ],
 };
 
 export const signalFirewallCards: readonly SignalFirewallCard[] = [
   {
     id: "firewall-investors",
-    code: "ROUTE 01",
+    code: "For Investors",
     audience: "For Investors",
     boundaryNote: "Commercial SaaS & GovTech Only",
     summary:
-      "Inspect sovereign Canadian B2B/B2G permitting workflows on Local Market Hub or request the gated Commercial Traction Teaser and Data Room.",
+      "Inspect sovereign Canadian municipal and market permitting workflows on Local Market Hub or request the Commercial Traction Teaser and Data Room.",
     links: [
       {
         label: "localmarkethub.ca",
@@ -209,11 +252,11 @@ export const signalFirewallCards: readonly SignalFirewallCard[] = [
   },
   {
     id: "firewall-press",
-    code: "ROUTE 02",
+    code: "For Press & Media",
     audience: "For Press & Media",
     boundaryNote: "Unauthenticated EN / FR Press Kits",
     summary:
-      "Access the dated zero-adjective fact sheet, five regulatory commentary beats, copy-paste EN/FR bios, audit datasets, and 4-hour interview SLA.",
+      "Access the dated zero-adjective fact sheet, five regulatory commentary beats, copy-paste EN/FR bios, audit proof links, and 4-hour interview response commitment.",
     links: [
       {
         label: "Press Kit (EN)",
@@ -229,11 +272,11 @@ export const signalFirewallCards: readonly SignalFirewallCard[] = [
   },
   {
     id: "firewall-community",
-    code: "ROUTE 03",
+    code: "Open Source & Community",
     audience: "Open Source & Community",
     boundaryNote: "Public R&D & Independent BC Non-Profit",
     summary:
-      "Explore the open-source W3C COGA reference codebase on GitHub and the independent WestPacific LOCAL ART Society (BC-S0085233) directory.",
+      "Explore the open-source cognitive fitness reference codebase on GitHub and the independent WestPacific LOCAL ART Society (BC-S0085233) directory.",
     links: [
       {
         label: "7am-gym-app GitHub",
@@ -257,18 +300,21 @@ export const signalFirewallCards: readonly SignalFirewallCard[] = [
 export const systemsData: readonly SystemProject[] = [
   {
     id: "local-market-hub",
-    code: "SYS-01",
+    code: "Flagship Commercial Platform",
     name: "Local Market Hub",
-    category: "Sovereign Canadian B2B / B2G GovTech SaaS",
-    governanceBadge: "Commercial Venture — Canadian-Hosted Data Residency",
+    category: "Sovereign Canadian Municipal & Market Operations SaaS",
+    governanceBadge: "Commercial Venture — 100% Canadian Data Residency",
     bentoSpan: "wide",
     diagramId: "municipal-workflow",
-    roleInMission:
-      "Opens commercial and municipal market ecosystems to small vendors and operators by replacing complex pen-and-paper compliance with accessible digital workflows.",
-    barrierRemoved:
-      "Dense paper permits and fragmented spreadsheets exclude neurodivergent vendors and small operators from municipal and physical markets.",
-    scope:
-      "Sovereign Canadian B2B/B2G permitting, safety compliance, and vendor operations platform. V1 platform deployed with Alpha 3 pilot pipeline conversion.",
+    plainOutcome:
+      "Replaces multi-page paper permits and scattered spreadsheets with a guided three-minute mobile vendor application, one-click clerk verification, and full English and French parity.",
+    plainHighlights: [
+      "Vendors submit insurance and booth applications from a phone without creating complex accounts or uploading unnecessary personal IDs.",
+      "Municipal clerks and market managers approve permits with human sign-off and Canadian-hosted data residency.",
+      "Priced within municipal direct-award limits and equipped with built-in contrast themes, text spacing, a reading ruler, and Read Aloud audio.",
+    ],
+    wcagShortLabel: "WCAG 2.2 AA — Self-Assessed (Nov 2026)",
+    accessibilityReportHref: "/press#audit-datasets",
     architecture: [
       "Next.js",
       "TypeScript",
@@ -277,8 +323,12 @@ export const systemsData: readonly SystemProject[] = [
       "Stripe",
       "Google Cloud APIs",
     ],
-    wcagStandard:
-      "Engineered to WCAG 2.2 Level AA (self-assessed VPAT 2.5Rev INT methodology), Ontario AODA, Accessible BC Act, bilingual EN/FR workflows, and Canadian data privacy standards.",
+    statutorySpecs: [
+      "Engineered to WCAG 2.2 Level AA (self-assessed VPAT 2.5Rev INT methodology), Ontario AODA, and Accessible BC Act.",
+      "Canadian privacy & residency architecture aligned with FOIPPA, MFIPPA, POPA, and PIPEDA zero-PII minimization.",
+      "Supports CRA RC4049 market vendor record exports and NFPA 96 commercial fire-safety verification workflows.",
+      "Enforces CAN-ASC-3.1:2025 plain-language prompts and CAN-ASC-6.2:2025 human-in-the-loop clerk sign-off.",
+    ],
     statusLabel: "V1 Deployed • Alpha 3 Pilot Pipeline Converted",
     proofLinks: [
       {
@@ -286,37 +336,37 @@ export const systemsData: readonly SystemProject[] = [
         url: "https://www.localmarkethub.ca/",
       },
     ],
-    verifiedHighlights: [
-      "Digitizes 1-click insurance and municipal permit verification with human sign-off and zero personal ID retention.",
-      "Provides live English and French bilingual controls alongside 100% Canadian-hosted data residency.",
-      "Ships first-party WCAG 2.2 Level AA preference controls including contrast themes, text scaling up to 200%, expanded text spacing, reading guide ruler, and Read Aloud audio.",
-    ],
   },
   {
     id: "7am-gym-app",
-    code: "SYS-02",
+    code: "Open-Source R&D",
     name: "7am-gym-app",
-    category: "Open-Source W3C COGA Reference Architecture",
-    governanceBadge: "Open-Source Public R&D",
+    category: "Cognitive-Accessible Strength Training App",
+    governanceBadge: "Open-Source Public Reference",
     bentoSpan: "compact",
     diagramId: "cognitive-training",
-    roleInMission:
-      "Opens science-based physical training tools to neurodivergent users and people with disabilities by removing visual clutter and executive-function friction.",
-    barrierRemoved:
-      "Cluttered fitness trackers overload working memory, demand manual gym math, and penalize disabled users with streak resets.",
-    scope:
-      "Open-source WCAG 2.2 Level AA and W3C COGA 8-Objectives reference architecture for resistance training and hypertrophy tracking.",
+    plainOutcome:
+      "Removes gym plate math, visual clutter, and streak-reset penalties so neurodivergent lifters and people with disabilities can track training without working-memory overload.",
+    plainHighlights: [
+      "Replaces manual plate and timer arithmetic with clear plus-minus steppers and generous 48x48px tap targets.",
+      "Tracks rolling 30-day consistency with zero punitive streak resets and one-tap low-energy workout swaps.",
+      "Delivers Grade 6–8 captioned slow-motion form guides and calm low-saturation visual modes.",
+    ],
+    wcagShortLabel: "WCAG 2.2 AA — Self-Assessed (Nov 2026)",
+    accessibilityReportHref: "/press#audit-datasets",
     architecture: [
       "Web App / TypeScript",
       "W3C COGA 8 Objectives",
       "Supabase Cloud Sync",
       "First-Party Sensory Tokens",
     ],
-    wcagStandard:
+    statutorySpecs: [
       "Engineered to WCAG 2.2 Level AA and W3C COGA 8 Objectives targeting dyslexia, ADHD, autism, dyspraxia, and dyscalculia.",
+      "Honors OS prefers-reduced-motion and prefers-contrast via native CSS tokens (EN 301 549 v4.1.1 Clause 9.7).",
+    ],
     verificationSlot:
-      "Verification & Telemetry Slot: CI/CD axe-core + Playwright accessibility pipeline and NASA-TLX cognitive load documentation indexed in GitHub repository.",
-    statusLabel: "Live Deployment • Open-Source COGA Reference",
+      "CI/CD axe-core + Playwright accessibility pipeline and NASA-TLX cognitive load documentation indexed in GitHub repository.",
+    statusLabel: "Live Deployment • Open-Source Reference",
     proofLinks: [
       {
         label: "7am-gym-app.vercel.app",
@@ -327,35 +377,37 @@ export const systemsData: readonly SystemProject[] = [
         url: "https://github.com/localhubmarket-afk/7am-gym-app",
       },
     ],
-    verifiedHighlights: [
-      "Replaces mental plate and timer arithmetic with explicit plus-minus steppers and >= 48x48px motor targets.",
-      "Tracks rolling 30-day consistency with zero punitive streak resets and 1-tap low-energy rest swaps.",
-      "Delivers Grade 6–8 captioned slow-motion form guides, sensory-calm low-saturation mode, and clean sans-serif spacing tokens.",
-    ],
   },
   {
     id: "westpacific-local-art",
-    code: "SYS-03",
+    code: "Community Arts Commons",
     name: "WestPacific LOCAL ART",
-    category: "Community Arts Infrastructure",
+    category: "Zero-Commission Greater Vancouver Artist Directory",
     governanceBadge:
       "Independent BC Non-Profit (BC-S0085233) — Separate Governance from Commercial SaaS",
+    isNonProfit: true,
     bentoSpan: "compact",
     diagramId: "cultural-commons",
-    roleInMission:
-      "Removes financial, language, and digital barriers between Greater Vancouver artists and the public under independent non-profit governance.",
-    barrierRemoved:
-      "High booth fees, sales commissions, and single-language portals block independent artists and multilingual residents from local art markets.",
-    scope:
-      "Registered British Columbia non-profit society (WESTPACIFIC LOCAL ART SOCIETY, BC-S0085233) operating a free Local Artist Directory and organizing upcoming public art markets, exhibitions, concerts, and workshops with zero sales commission and free public entry funded by commercial sponsorships.",
+    plainOutcome:
+      "Removes booth fees, sales commissions, and single-language barriers between Greater Vancouver artists and residents through an independently governed non-profit directory.",
+    plainHighlights: [
+      "Operates under independent British Columbia society governance (BC-S0085233), strictly separated from commercial software operations.",
+      "Artists keep 100% of their sales while commercial sponsorships fund free public entry, exhibitions, and workshops.",
+      "Includes a built-in accessibility and languages drawer with English, Français, 中文, and ਪੰਜਾਬੀ plain-language summaries.",
+    ],
+    wcagShortLabel: "WCAG 2.2 AA — Self-Assessed (Nov 2026)",
+    accessibilityReportHref: "/press#audit-datasets",
     architecture: [
       "Vercel Production Web",
       "First-Party CSS Drawer",
       "4-Language Plain Summaries",
-      "Zero-Commission Non-Profit Model",
+      "BC-S0085233 Non-Profit Governance",
     ],
-    wcagStandard:
-      "Ships a first-party native CSS Accessibility & Languages drawer (Esc to close) with High Contrast, Stop Motion, text scaling (100%, 115%, 130%), and multilingual plain-language summaries (English, Français, 中文, ਪੰਜਾਬੀ).",
+    statutorySpecs: [
+      "Incorporated British Columbia non-profit society: WESTPACIFIC LOCAL ART SOCIETY (BC-S0085233).",
+      "Engineered to WCAG 2.2 Level AA with keyboard-closable (Esc) native CSS High Contrast, Stop Motion, and 100% / 115% / 130% text scaling.",
+      "Multilingual WCAG 3.1.1 / 3.1.2 plain summaries across English, Français, 中文, and ਪੰਜਾਬੀ.",
+    ],
     statusLabel: "BC Non-Profit (BC-S0085233) • Artist Directory Open",
     proofLinks: [
       {
@@ -363,93 +415,89 @@ export const systemsData: readonly SystemProject[] = [
         url: "https://westpacific-website.vercel.app/",
       },
     ],
-    verifiedHighlights: [
-      "Operates under independent BC Society incorporation (BC-S0085233), strictly firewalled from commercial SaaS operations.",
-      "Lets Greater Vancouver artists retain 100% of sales while commercial sponsorships fund free public admission and workshops.",
-      "Provides first-party CSS High Contrast, Stop Motion, 100%/115%/130% scaling, and English, Français, 中文, and ਪੰਜਾਬੀ plain summaries.",
-    ],
   },
   {
     id: "neuro-inclusive-framework",
-    code: "SYS-04",
+    code: "Shared Engineering Standard",
     name: "Neuro-Inclusive Systems Framework",
-    category: "Shared Architectural Methodology",
-    governanceBadge: "Cross-System Engineering Standard",
+    category: "Cross-System Accessibility & Plain-Language Architecture",
+    governanceBadge: "Applied Across All 3 Live Deployments",
     bentoSpan: "wide",
     diagramId: "shared-blueprint",
-    roleInMission:
-      "The shared engineering methodology governing Local Market Hub, 7am-gym-app, and WestPacific LOCAL ART.",
-    barrierRemoved:
-      "Third-party JavaScript accessibility overlays fail disabled operators, break assistive tech DOM trees, and ignore cognitive load.",
-    scope:
-      "Combines W3C COGA 8 Objectives, CAN-ASC-3.1:2025 Plain Language, CAN-ASC-6.2:2025 Equitable AI, spatial UI mapping, and first-party CSS preference tokens.",
-    architecture: [
-      "W3C COGA 8 Objectives",
-      "CAN-ASC-3.1:2025 Plain Language",
-      "CAN-ASC-6.2:2025 Equitable AI",
-      "EN 301 549 v4.1.1 Clause 9.7",
-      "Spatial UI Mapping",
+    plainOutcome:
+      "The shared engineering foundation behind Local Market Hub, 7am-gym-app, and WestPacific LOCAL ART, replacing fragile accessibility overlays with native CSS preferences and plain-language steps.",
+    plainHighlights: [
+      "Pairs interactive visual maps on /map with structured list views so spatial thinkers and screen-reader users inspect identical state.",
+      "Enforces short, active-voice sentences and mandatory human review on every automated workflow.",
+      "Respects operating-system motion, contrast, and expanded text-spacing settings natively without third-party scripts.",
     ],
-    wcagStandard:
-      "Engineered to WCAG 2.2 Level AA, EN 301 549 v4.1.1 Clause 9.7 user preference preservation, Ontario AODA, and Accessible BC Act.",
+    wcagShortLabel: "WCAG 2.2 AA — Self-Assessed (Nov 2026)",
+    accessibilityReportHref: "/press#audit-datasets",
+    architecture: [
+      "WCAG 2.2 Level AA",
+      "W3C COGA 8 Objectives",
+      "CAN-ASC-3.1:2025",
+      "CAN-ASC-6.2:2025",
+      "EN 301 549 v4.1.1 Clause 9.7",
+    ],
+    statutorySpecs: [
+      "Engineered to WCAG 2.2 Level AA (self-assessed VPAT 2.5Rev INT methodology), Ontario AODA, and Accessible BC Act.",
+      "Implements W3C COGA 8 Objectives, CAN-ASC-3.1:2025 Plain Language, and CAN-ASC-6.2:2025 Equitable AI.",
+      "Preserves OS prefers-reduced-motion and prefers-contrast via native CSS design tokens under EN 301 549 v4.1.1 Clause 9.7.",
+    ],
     statusLabel: "Active Standard Across All 3 Live Deployments",
     proofLinks: [],
-    verifiedHighlights: [
-      "Pairs spatial node-and-edge mapping with structured linear list views so visual and screen-reader thinkers inspect identical state.",
-      "Enforces CAN-ASC-3.1:2025 Subject-Verb-Object syntax and CAN-ASC-6.2:2025 human-in-the-loop zero-PII AI boundaries.",
-      "Honors OS prefers-reduced-motion and prefers-contrast via native CSS design tokens rather than fragile third-party JS widgets.",
-    ],
   },
 ];
 
 export const regulatoryCatalysts: readonly RegulatoryCatalyst[] = [
   {
-    id: "webaim-2026",
-    effectiveDate: "Feb 2026",
-    jurisdiction: "Global Benchmark",
-    instrument: "WebAIM Million 2026 Study",
-    operationalImpact:
-      "95.9% of the top one million homepages still exhibit detectable WCAG 2 failures, proving ad-hoc widgets have not solved structural accessibility.",
-  },
-  {
-    id: "en-301-549",
+    id: "procurement-gate-2026",
     effectiveDate: "2026 Active",
-    jurisdiction: "European Union",
-    instrument: "EN 301 549 v4.1.1 (EAA Harmonized Standard)",
+    jurisdiction: "Commercial & Public Procurement",
+    instrument: "Enterprise & Municipal Software Procurement Gate",
     operationalImpact:
-      "Codifies WCAG 2.2 alignment and Clause 9.7 preservation of OS user contrast, motion, and typography preferences across commercial digital products.",
+      "83% of digital buyers require accessibility proof during software procurement; non-compliant vendors lose bids directly.",
   },
   {
-    id: "france-carrefour-2026",
-    effectiveDate: "Dec 4, 2026",
-    jurisdiction: "France (EAA / RGAA)",
-    instrument: "Carrefour Commercial Accessibility Enforcement Milestone",
+    id: "france-eu-eaa-2026",
+    effectiveDate: "2026 Active",
+    jurisdiction: "France & European Union (EAA)",
+    instrument: "Caen Court Carrefour Ruling & EN 301 549 v4.1.1",
     operationalImpact:
-      "Demonstrates active European enforcement pressure on high-volume retail and commercial e-commerce workflows.",
-  },
-  {
-    id: "ontario-aoda-2026",
-    effectiveDate: "Dec 31, 2026",
-    jurisdiction: "Ontario, Canada",
-    instrument: "AODA Statutory Accessibility Compliance Report Deadline",
-    operationalImpact:
-      "Requires businesses and non-profits with 20+ employees and designated public-sector bodies to file WCAG 2.0/2.2 aligned compliance attestations.",
+      "Caen court rejected Carrefour's 71% partial score as an obligation of result (€500/day delay penalties); EU member-state fines reach €100K (Germany) to €900K or 1% of turnover (Netherlands), with EN 301 549 v4.1.1 adopting WCAG 2.2.",
   },
   {
     id: "us-ada-title-ii-2027",
-    effectiveDate: "Apr 26, 2027",
+    effectiveDate: "Active + Apr 26, 2027",
     jurisdiction: "United States",
-    instrument: "DOJ ADA Title II Web & Mobile Rule",
+    instrument: "Federal ADA Website Litigation & DOJ Title II Rule",
     operationalImpact:
-      "Extends enforceable technical accessibility compliance across municipal and local government digital permitting and public event portals.",
+      "3,117 federal website lawsuits filed in 2025; ADA Title II mandates WCAG 2.1 Level AA for large public entities and their third-party contracted SaaS by April 26, 2027.",
   },
   {
-    id: "canada-aca-2027",
-    effectiveDate: "Dec 5, 2027",
-    jurisdiction: "Canada (Federal)",
-    instrument: "Accessible Canada Act Regulations (SOR/2025-255)",
+    id: "quebec-bill96-sgqri-2027",
+    effectiveDate: "Active + Jun 1, 2027",
+    jurisdiction: "Quebec, Canada",
+    instrument: "Bill 96 (OQLF) & SGQRI 008 3.0",
     operationalImpact:
-      "Mandates CAN/ASC - EN 301 549 digital technology conformance, accessibility statements, and procurement accountability for federally regulated entities.",
+      "OQLF fines ($3K–$30K/day repeat exposure) plus customer right to annul non-compliant SaaS contracts operate alongside WCAG 2.2 public procurement rules.",
+  },
+  {
+    id: "canada-aca-sor-2025-255",
+    effectiveDate: "Dec 5, 2027 & Dec 5, 2028",
+    jurisdiction: "Canada (Federal)",
+    instrument: "Accessible Canada Act Digital Regulations (SOR/2025-255)",
+    operationalImpact:
+      "Administrative Monetary Penalties reach up to $250,000 per violation; federal public web and training rules start December 5, 2027, expanding to private-sector (100+ staff) web, mobile, and procurement checks on December 5, 2028.",
+  },
+  {
+    id: "ontario-aoda-2026-2027",
+    effectiveDate: "Dec 31, 2026 & Dec 31, 2027",
+    jurisdiction: "Ontario, Canada",
+    instrument: "Ontario AODA Compliance Filings (Private 20+ & Public Sector)",
+    operationalImpact:
+      "Covers private-sector organizations (20+ staff) on December 31, 2026 and public-sector bodies on December 31, 2027; provincial penalty orders have been rare, so the real friction is mandatory senior-officer legal sign-off and attestation rather than automatic fines.",
   },
 ];
 
@@ -489,11 +537,11 @@ export const brainNodes: readonly BrainNode[] = [
     id: "core-economic-access",
     cluster: "core",
     label: "Economic Access for People with Disabilities",
-    shortTag: "Systems Architecture + Operations",
+    shortTag: "Commercial & Field Operations + Systems",
     xPercent: 50,
     yPercent: 48,
     purpose:
-      "Treats dense forms and inaccessible workflows as systems defects, engineering cognitive load out of municipal, commercial, and consumer software.",
+      "Turns ten years of commercial and field operations into low-cognitive-load municipal, commercial, and consumer software.",
     barrierRemoved:
       "Linear, high-friction interfaces exclude disabled vendors, residents, and consumers from economic participation.",
     wcagStandard:
@@ -559,7 +607,7 @@ export const brainNodes: readonly BrainNode[] = [
     id: "std-multilingual-privacy",
     cluster: "standards",
     label: "Multilingual & Canadian Privacy",
-    shortTag: "EN / FR • Zero-PII • CAN-ASC-6.2",
+    shortTag: "EN / FR • Zero-PII • FOIPPA/PIPEDA",
     xPercent: 80,
     yPercent: 14,
     purpose:
@@ -567,7 +615,7 @@ export const brainNodes: readonly BrainNode[] = [
     barrierRemoved:
       "Single-language legal forms and cross-border PII exposure deter Francophone, immigrant, and municipal operators.",
     wcagStandard:
-      "WCAG 2.2 3.1.1/3.1.2 Language Identification, CAN-ASC-6.2:2025 Equitable AI, and Canadian privacy baselines.",
+      "WCAG 2.2 3.1.1/3.1.2 Language Identification, CAN-ASC-6.2:2025 Equitable AI, and FOIPPA/MFIPPA/PIPEDA privacy baselines.",
     liveProofLabel: "Verified on westpacific-website.vercel.app",
     liveProofUrl: "https://westpacific-website.vercel.app/",
     relatedNodeIds: [
@@ -585,11 +633,11 @@ export const brainNodes: readonly BrainNode[] = [
     xPercent: 16,
     yPercent: 34,
     purpose:
-      "Digitizes municipal permitting, safety compliance, booth mapping, and vendor operations with zero-PII data minimization.",
+      "Digitizes municipal permitting, CRA RC4049 / NFPA 96 compliance checks, booth mapping, and vendor operations with zero-PII minimization.",
     barrierRemoved:
       "Manual paper compliance and spreadsheet administration exclude small and neurodivergent vendors from local markets.",
     wcagStandard:
-      "Engineered to WCAG 2.2 Level AA, Ontario AODA, Accessible BC Act, bilingual EN/FR, and Canadian data privacy.",
+      "Engineered to WCAG 2.2 Level AA, Ontario AODA, Accessible BC Act, bilingual EN/FR, and Canadian data residency.",
     liveProofLabel: "localmarkethub.ca",
     liveProofUrl: "https://www.localmarkethub.ca/",
     relatedNodeIds: [
@@ -686,7 +734,7 @@ export const brainNodes: readonly BrainNode[] = [
     barrierRemoved:
       "Heavy client bundles and hydration layout flashes degrade screen-reader and mobile reliability.",
     wcagStandard:
-      "Semantic landmarks (<header>, <nav>, <main>, <dialog>), zero hydration flash, and strict TypeScript safety.",
+      "Semantic landmarks (<header>, <nav>, <main>, <details>), zero hydration flash, and strict TypeScript safety.",
     liveProofLabel: "Powers Local Market Hub & Personal Brain",
     liveProofUrl: "https://www.localmarkethub.ca/",
     relatedNodeIds: [
@@ -730,7 +778,7 @@ export const brainNodes: readonly BrainNode[] = [
       "Unbounded chatbots hallucinate policies or warranties (Moffatt v. Air Canada) and overwhelm users with dense prose.",
     wcagStandard:
       "CAN-ASC-6.2:2025 human-in-the-loop boundary, SVO output, and polite ARIA live announcements.",
-    liveProofLabel: "Active in Ask the Brain below",
+    liveProofLabel: "Open Ask the Brain on Hub",
     relatedNodeIds: ["core-economic-access", "std-cognitive-load", "tech-vercel"],
   },
   {
@@ -883,9 +931,9 @@ export const brainEdges: readonly BrainEdge[] = [
 export const brainPassages: readonly StaticBrainPassage[] = [
   {
     id: "ARCH-01",
-    title: "Principal Archetype & Dyslexia Systems Advantage",
-    sectionHref: "/#mission",
-    sectionLabel: "01 / Unified Mission",
+    title: "Principal Archetype, Field Operations & Dyslexia Diagnostic",
+    sectionHref: "/#why-i-build",
+    sectionLabel: "Why I Build This",
     keywords: [
       "who",
       "francois",
@@ -894,18 +942,20 @@ export const brainPassages: readonly StaticBrainPassage[] = [
       "operator",
       "dyslexia",
       "dyslexic",
+      "grandfather",
       "mission",
       "location",
       "vancouver",
+      "field",
     ],
     content:
-      "François Forestier is a Principal Accessibility Systems Architect & Commercial Operator based in Vancouver, BC (bilingual EN/FR). Dyslexia forced him to treat dense forms as systems defects; he engineers cognitive load out of municipal, commercial, and consumer software using WCAG 2.2 Level AA, W3C COGA, and zero-PII AI.",
+      "François Forestier is a Principal Accessibility Systems Architect & Commercial Operator in Vancouver, BC (bilingual EN/FR) with more than ten years in commercial and field operations. His grandfather farmed with dyslexia, and he is dyslexic too; dyslexia forced him to treat dense forms as systems defects and engineer cognitive load out of municipal, commercial, and consumer software.",
   },
   {
     id: "LMH-01",
     title: "Local Market Hub — Sovereign B2B/B2G GovTech",
     sectionHref: "/#systems",
-    sectionLabel: "03 / Systems — Local Market Hub",
+    sectionLabel: "Shipped Systems — Local Market Hub",
     keywords: [
       "local market hub",
       "permit",
@@ -918,15 +968,17 @@ export const brainPassages: readonly StaticBrainPassage[] = [
       "abca",
       "pii",
       "canadian",
+      "rc4049",
+      "nfpa",
     ],
     content:
-      "Local Market Hub (https://www.localmarkethub.ca/) is a sovereign Canadian B2B/B2G permitting, safety compliance, and vendor operations platform on Next.js, TypeScript, and Supabase RLS. The V1 platform converted its Alpha 3 pilot pipeline and is engineered to WCAG 2.2 Level AA (self-assessed VPAT 2.5Rev INT methodology), Ontario AODA, Accessible BC Act, bilingual EN/FR workflows, and zero-PII Canadian data privacy.",
+      "Local Market Hub (https://www.localmarkethub.ca/) is a sovereign Canadian B2B/B2G permitting, safety compliance, and vendor operations platform on Next.js, TypeScript, and Supabase RLS. Local Market Hub V1 is deployed with its Alpha 3 pilot pipeline converted, engineered to WCAG 2.2 Level AA (self-assessed VPAT 2.5Rev INT methodology), bilingual EN/FR parity, CRA RC4049 / NFPA 96 workflows, and FOIPPA/MFIPPA/PIPEDA zero-PII Canadian data residency.",
   },
   {
     id: "GYM-01",
     title: "7am-gym-app — Open-Source W3C COGA Reference",
     sectionHref: "/#systems",
-    sectionLabel: "03 / Systems — 7am-gym-app",
+    sectionLabel: "Shipped Systems — 7am-gym-app",
     keywords: [
       "7am",
       "gym",
@@ -948,7 +1000,7 @@ export const brainPassages: readonly StaticBrainPassage[] = [
     id: "WLA-01",
     title: "WestPacific LOCAL ART — Independent BC Non-Profit Firewall",
     sectionHref: "/#systems",
-    sectionLabel: "03 / Systems — WestPacific LOCAL ART",
+    sectionLabel: "Shipped Systems — WestPacific LOCAL ART",
     keywords: [
       "westpacific",
       "west pacific",
@@ -966,9 +1018,9 @@ export const brainPassages: readonly StaticBrainPassage[] = [
   },
   {
     id: "COGA-02",
-    title: "Neuro-Inclusive Framework & First-Party CSS Tokens",
-    sectionHref: "/#system-map",
-    sectionLabel: "02 / Spatial System Map",
+    title: "Neuro-Inclusive Framework, /map & First-Party CSS Tokens",
+    sectionHref: "/map",
+    sectionLabel: "Interactive System Map (/map)",
     keywords: [
       "framework",
       "coga",
@@ -978,30 +1030,34 @@ export const brainPassages: readonly StaticBrainPassage[] = [
       "token",
       "tokens",
       "spatial",
+      "map",
       "svo",
       "plain language",
       "can-asc",
       "301 549",
       "contrast",
-      "font",
+      "spacing",
     ],
     content:
-      "The Neuro-Inclusive Systems Framework unites W3C COGA 8 Objectives, CAN-ASC-3.1:2025 Plain Language, CAN-ASC-6.2:2025 Equitable AI, spatial UI mapping, and first-party native CSS design-token preferences honoring OS prefers-reduced-motion and prefers-contrast (EN 301 549 v4.1.1 Clause 9.7), explicitly rejecting fragile third-party JavaScript accessibility overlays.",
+      "The Neuro-Inclusive Systems Framework unites W3C COGA 8 Objectives, CAN-ASC-3.1:2025 Plain Language, CAN-ASC-6.2:2025 Equitable AI, the interactive 12-node Spatial System Map (/map), and first-party native CSS design-token preferences honoring OS prefers-reduced-motion and prefers-contrast (EN 301 549 v4.1.1 Clause 9.7), explicitly rejecting fragile third-party JavaScript accessibility overlays.",
   },
   {
     id: "REG-03",
-    title: "2026–2027 Statutory Accessibility & Economic Catalysts",
+    title: "2026–2028 Commercial Procurement & Enforcement Catalysts",
     sectionHref: "/press#commentary-beats",
-    sectionLabel: "Press Kit / Statutory Catalysts",
+    sectionLabel: "Press Kit / Economic Catalysts",
     keywords: [
       "economic",
       "strategy",
+      "procurement",
+      "83%",
       "compliance",
       "law",
       "deadline",
       "2026",
       "2027",
-      "webaim",
+      "2028",
+      "caen",
       "carrefour",
       "title ii",
       "ada",
@@ -1009,9 +1065,13 @@ export const brainPassages: readonly StaticBrainPassage[] = [
       "sor/2025-255",
       "eaa",
       "quebec",
+      "bill 96",
+      "oqlf",
+      "sgqri",
+      "aoda",
     ],
     content:
-      "WebAIM's Feb 2026 report shows 95.9% of homepages fail WCAG baselines right as statutory deadlines converge: EU EN 301 549 v4.1.1, France's Dec 4, 2026 Carrefour milestone, Ontario's Dec 31, 2026 AODA filing deadline, U.S. DOJ ADA Title II on Apr 26, 2027, and Canada's federal ACA SOR/2025-255 milestone on Dec 5, 2027. Engineering to WCAG 2.2 Level AA opens municipal and commercial markets while reducing compliance friction.",
+      "83% of digital buyers require accessibility proof during software procurement, cutting non-compliant vendors out of bids. Enforcement now carries commercial teeth: France's Caen court rejected Carrefour's 71% partial score (€500/day penalties) alongside €100K–€900K EU EAA fines and EN 301 549 v4.1.1 (WCAG 2.2); U.S. courts saw 3,117 federal ADA website lawsuits in 2025 ahead of the April 26, 2027 Title II SaaS deadline; Quebec Bill 96 ($3K–$30K/day repeat OQLF exposure plus contract annulment rights) pairs with June 1, 2027 SGQRI 008 3.0 WCAG 2.2 rules; Canada's federal ACA SOR/2025-255 introduces up to $250,000 AMPs across Dec 5, 2027 (public) and Dec 5, 2028 (private 100+ staff); and Ontario AODA filings (Dec 31, 2026 private 20+; Dec 31, 2027 public) require mandatory senior-officer legal sign-off.",
   },
   {
     id: "PRS-01",
@@ -1047,18 +1107,18 @@ export const promptChips: readonly PromptChip[] = [
   {
     id: "economic-strategy",
     question:
-      "Why is WCAG 2.2 Level AA an economic access strategy ahead of the 2026–2027 statutory deadlines?",
+      "Why is WCAG 2.2 Level AA an economic access strategy ahead of the 2026–2028 procurement and enforcement rules?",
     passageIds: ["REG-03", "LMH-01", "COGA-02"],
     localAnswer:
-      "WebAIM's February 2026 study recorded a 95.9% homepage WCAG failure rate just as Ontario AODA (Dec 31, 2026), U.S. ADA Title II (Apr 26, 2027), and federal ACA SOR/2025-255 (Dec 5, 2027) enforce strict procurement rules [ID: REG-03]. Systems engineered to WCAG 2.2 Level AA and first-party CSS tokens (EN 301 549 v4.1.1 Clause 9.7) let disabled vendors and residents transact without overlay failures [ID: COGA-02, ID: LMH-01].",
+      "83% of digital buyers already gate software procurement on accessibility proof, while active enforcement spans France's Caen court Carrefour ruling (€500/day penalties) and €100K–€900K EU EAA fines, 3,117 U.S. ADA website lawsuits plus the April 26, 2027 Title II contracted-SaaS mandate, Quebec Bill 96 contract annulment rights and SGQRI 008 3.0 (June 1, 2027), and federal ACA SOR/2025-255 penalties up to $250,000 (Dec 5, 2027 & Dec 5, 2028) [ID: REG-03]. Systems engineered to WCAG 2.2 Level AA and first-party CSS tokens (EN 301 549 v4.1.1 Clause 9.7) pass procurement gates and let disabled operators transact without overlay failures [ID: COGA-02, ID: LMH-01].",
   },
   {
     id: "dyslexic-architecture",
     question:
-      "How does treating dense forms as systems defects shape your W3C COGA and zero-PII AI design?",
+      "How do commercial and field operations and dyslexia shape your software design?",
     passageIds: ["ARCH-01", "COGA-02", "GYM-01"],
     localAnswer:
-      "Dyslexia forced François Forestier to treat dense prose and multi-page forms as structural systems defects rather than user shortcomings [ID: ARCH-01]. Every deployment applies CAN-ASC-3.1:2025 Subject-Verb-Object copy, spatial node mapping, explicit stepper controls, and OS-honoring CSS preference tokens [ID: COGA-02, ID: GYM-01].",
+      "After more than ten years in commercial and field operations, dyslexia forced François Forestier to treat dense multi-page forms as structural systems defects rather than user errors [ID: ARCH-01]. Every deployment applies CAN-ASC-3.1:2025 plain-language sentences, spatial mapping on /map, explicit stepper controls, and OS-honoring CSS preference tokens [ID: COGA-02, ID: GYM-01].",
   },
 ];
 

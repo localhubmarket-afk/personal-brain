@@ -87,30 +87,30 @@ export function AskTheBrain() {
     <section
       id="ask-the-brain"
       aria-labelledby="ask-brain-heading"
-      className="scroll-mt-24 border-b border-[var(--border-card)]"
+      className="scroll-mt-24 border-b border-[var(--border-card)] bg-[var(--bg-surface)]"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="max-w-4xl">
           <div className="mb-6 pb-5 border-b border-[var(--border-card)]">
-            <div className="font-mono text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-2">
-              04 / STATIC-PASSAGE PORTFOLIO INDEX
+            <div className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--accent-terracotta)] mb-2">
+              Static-Passage Portfolio Index
             </div>
             <h2
               id="ask-brain-heading"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-2"
+              className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-2"
             >
               Ask the Brain
             </h2>
-            <div className="text-sm sm:text-base text-[var(--text-secondary)]">
-              Retrieves static ID&apos;d portfolio records with inline source
-              citations. Pricing quotes, compliance warranties, and availability
+            <p className="text-[1.125rem] text-[var(--text-secondary)] leading-[1.6] max-w-[65ch]">
+              Retrieves verified portfolio passages with inline source
+              citations. Pricing quotes, compliance warranties, and scheduling
               commitments are deterministically refused.
-            </div>
+            </p>
           </div>
 
           {/* 3 Pre-Written Investor / Journalist Prompt Chips */}
           <div className="mb-6">
-            <div className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-2.5">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2.5">
               Suggested Prompts
             </div>
             <div className="grid grid-cols-1 gap-2.5">
@@ -120,11 +120,11 @@ export function AskTheBrain() {
                   type="button"
                   disabled={isLoading}
                   onClick={() => handleChipClick(chip.question)}
-                  className="flex min-h-[44px] w-full items-center gap-3 text-left px-4 py-3 text-sm font-medium bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] hover:bg-[var(--accent-subtle)] disabled:opacity-60 transition-colors cursor-pointer"
+                  className="flex min-h-[44px] w-full items-center gap-3 text-left px-4 py-3 text-sm sm:text-base font-medium bg-[var(--surface-sand)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] hover:bg-[var(--accent-subtle)] disabled:opacity-60 transition-colors cursor-pointer"
                 >
                   <span
                     aria-hidden="true"
-                    className="font-mono text-xs font-bold text-[var(--accent-focus)] shrink-0"
+                    className="text-xs font-bold text-[var(--accent-focus)] shrink-0"
                   >
                     Q{idx + 1}
                   </span>
@@ -139,14 +139,14 @@ export function AskTheBrain() {
             <div className="flex items-baseline justify-between gap-2 mb-2">
               <label
                 htmlFor="brain-question-input"
-                className="text-sm font-semibold text-[var(--text-primary)]"
+                className="text-sm sm:text-base font-semibold text-[var(--text-primary)]"
               >
-                Query static portfolio records (WCAG 2.2 AA, W3C COGA, systems,
-                or 2026–2027 regulations)
+                Query static portfolio records (systems, governance, or
+                2026–2027 regulations)
               </label>
               <span
                 aria-live="off"
-                className="font-mono text-xs text-[var(--text-secondary)]"
+                className="text-xs font-medium text-[var(--text-secondary)]"
               >
                 {question.length}/{MAX_QUESTION_LENGTH}
               </span>
@@ -166,7 +166,7 @@ export function AskTheBrain() {
               <button
                 type="submit"
                 disabled={isLoading || question.trim().length === 0}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-6 py-2.5 text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-surface)] border border-[var(--text-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-6 py-2.5 text-sm sm:text-base font-semibold bg-[var(--accent-focus)] text-[#FFFFFF] border border-[var(--accent-focus)] hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer"
               >
                 {isLoading ? "Retrieving..." : "Ask Brain"}
               </button>
@@ -175,7 +175,7 @@ export function AskTheBrain() {
             {/* Visible Non-Binding Scope Notice (Moffatt v. Air Canada mitigation) */}
             <div
               id="brain-scope-notice"
-              className="mt-2.5 text-xs text-[var(--text-secondary)] leading-relaxed border-l-2 border-[var(--border-interactive)] pl-3"
+              className="mt-2.5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-l-2 border-[var(--border-interactive)] pl-3"
             >
               {BRAIN_UI_SCOPE_NOTICE}
             </div>
@@ -185,64 +185,67 @@ export function AskTheBrain() {
           <div
             aria-live="polite"
             aria-busy={isLoading}
-            className="border border-[var(--border-card)] bg-[var(--surface-elevated)] p-5 sm:p-6"
+            className="border border-[var(--border-card)] bg-[var(--surface-sand)] p-5 sm:p-6"
           >
             {isLoading ? (
-              <div className="font-mono text-sm text-[var(--text-secondary)]">
+              <div className="text-sm sm:text-base text-[var(--text-secondary)]">
                 Retrieving static portfolio passages...
               </div>
             ) : errorMessage ? (
               <div
                 role="alert"
-                className="text-sm font-medium text-[var(--text-primary)]"
+                className="text-sm sm:text-base font-medium text-[var(--text-primary)]"
               >
                 {errorMessage}
               </div>
             ) : answer ? (
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border-card)]">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-                    {blocked ? "Scope Boundary Refusal" : "Passage-Grounded Output"}
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                    {blocked
+                      ? "Scope Boundary Refusal"
+                      : "Passage-Grounded Output"}
                   </span>
                   {mode === "guardrail" ? (
-                    <span className="font-mono text-xs px-2.5 py-1 bg-[var(--bg-surface)] border border-[var(--border-interactive)] text-[var(--text-primary)]">
+                    <span className="text-xs font-medium px-2.5 py-1 bg-[var(--bg-surface)] border border-[var(--border-interactive)] text-[var(--text-primary)]">
                       Deterministic Scope Guardrail — Non-Binding Index
                     </span>
                   ) : mode === "local" ? (
-                    <span className="font-mono text-xs px-2.5 py-1 bg-[var(--bg-surface)] border border-[var(--border-interactive)] text-[var(--text-primary)]">
+                    <span className="text-xs font-medium px-2.5 py-1 bg-[var(--bg-surface)] border border-[var(--border-interactive)] text-[var(--text-primary)]">
                       Local Knowledge Mode — Add GEMINI_API_KEY for live AI synthesis
                     </span>
                   ) : (
-                    <span className="font-mono text-xs px-2.5 py-1 bg-[var(--accent-subtle)] border border-[var(--accent-focus)] text-[var(--text-primary)]">
+                    <span className="text-xs font-medium px-2.5 py-1 bg-[var(--accent-subtle)] border border-[var(--accent-focus)] text-[var(--text-primary)]">
                       Live Gemini Synthesis • Static Passage Citations
                     </span>
                   )}
                 </div>
 
                 {submittedQuestion && (
-                  <div className="font-mono text-xs text-[var(--text-secondary)] mb-2">
+                  <div className="text-xs sm:text-sm text-[var(--text-secondary)] mb-2">
                     Query: &ldquo;{submittedQuestion}&rdquo;
                   </div>
                 )}
 
-                <div className="text-base text-[var(--text-primary)] leading-relaxed">
+                <p className="text-[1.125rem] text-[var(--text-primary)] leading-[1.6]">
                   {answer}
-                </div>
+                </p>
 
                 {citations.length > 0 && (
                   <div className="mt-4 pt-3 border-t border-[var(--border-card)]">
-                    <div className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
                       Verified Source Passages (Jump to Section)
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {citations.map((cite) =>
-                        cite.sectionHref.startsWith("/press") ? (
+                        cite.sectionHref.startsWith("/press") ||
+                        cite.sectionHref.startsWith("/map") ? (
                           <Link
                             key={cite.id}
                             href={cite.sectionHref}
-                            className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
                           >
-                            <span className="font-mono font-bold text-[var(--accent-focus)]">
+                            <span className="font-bold text-[var(--accent-focus)]">
                               [ID: {cite.id}]
                             </span>
                             <span>{cite.sectionLabel}</span>
@@ -251,9 +254,9 @@ export function AskTheBrain() {
                           <a
                             key={cite.id}
                             href={cite.sectionHref.replace(/^\//, "")}
-                            className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
                           >
-                            <span className="font-mono font-bold text-[var(--accent-focus)]">
+                            <span className="font-bold text-[var(--accent-focus)]">
                               [ID: {cite.id}]
                             </span>
                             <span>{cite.sectionLabel}</span>
@@ -265,7 +268,7 @@ export function AskTheBrain() {
                 )}
               </div>
             ) : (
-              <div className="text-sm text-[var(--text-secondary)]">
+              <div className="text-base text-[var(--text-secondary)]">
                 Select one of the three prompts above or enter a question (up to
                 300 characters) to query static portfolio records with inline
                 source citations.

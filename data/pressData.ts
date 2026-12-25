@@ -115,58 +115,58 @@ export interface PressKitContent {
 
 const FRENCH_CATALYSTS: readonly RegulatoryCatalyst[] = [
   {
-    id: "webaim-2026",
-    effectiveDate: "Fév. 2026",
-    jurisdiction: "Référence mondiale",
-    instrument: "Étude WebAIM Million 2026",
-    operationalImpact:
-      "95,9 % du million de pages d'accueil les plus visitées présentent encore des non-conformités WCAG 2 détectables, confirmant l'échec des surcouches automatiques.",
-  },
-  {
-    id: "en-301-549",
+    id: "procurement-gate-2026",
     effectiveDate: "2026 (en vigueur)",
-    jurisdiction: "Union européenne",
-    instrument: "EN 301 549 v4.1.1 (norme harmonisée EAA)",
+    jurisdiction: "Approvisionnement public et privé",
+    instrument: "Filtre d'approvisionnement logiciel (B2B / B2G)",
     operationalImpact:
-      "Aligne les exigences sur WCAG 2.2 et impose à la clause 9.7 le respect des préférences système de contraste, de mouvement et de typographie.",
+      "83 % des acheteurs numériques exigent une preuve d'accessibilité lors de l'acquisition de logiciels ; les fournisseurs non conformes perdent directement les appels d'offres.",
   },
   {
-    id: "france-carrefour-2026",
-    effectiveDate: "4 déc. 2026",
-    jurisdiction: "France (EAA / RGAA)",
-    instrument: "Échéance d'application commerciale Carrefour",
+    id: "france-eu-eaa-2026",
+    effectiveDate: "2026 (en vigueur)",
+    jurisdiction: "France et Union européenne (EAA)",
+    instrument: "Jugement de Caen (Carrefour) et EN 301 549 v4.1.1",
     operationalImpact:
-      "Illustre la pression réglementaire européenne directe sur les parcours numériques commerciaux et de grande distribution.",
-  },
-  {
-    id: "ontario-aoda-2026",
-    effectiveDate: "31 déc. 2026",
-    jurisdiction: "Ontario, Canada",
-    instrument: "Date limite du rapport de conformité LAPHO (AODA)",
-    operationalImpact:
-      "Oblige les organisations de 20 employés et plus ainsi que les entités publiques désignées à déposer leurs attestations d'accessibilité Web.",
+      "Le tribunal de Caen a rejeté le score partiel de 71 % de Carrefour au titre d'une obligation de résultat (astreinte de 500 €/jour) ; les amendes dans l'UE atteignent 100 k€ (Allemagne) à 900 k€ ou 1 % du chiffre d'affaires (Pays-Bas), avec adoption de WCAG 2.2 par EN 301 549 v4.1.1.",
   },
   {
     id: "us-ada-title-ii-2027",
-    effectiveDate: "26 avr. 2027",
+    effectiveDate: "En vigueur + 26 avr. 2027",
     jurisdiction: "États-Unis",
-    instrument: "Règle Web et mobile DOJ ADA Title II",
+    instrument: "Contentieux fédéral ADA et règle DOJ Title II",
     operationalImpact:
-      "Étend les obligations techniques d'accessibilité aux portails municipaux de permis, d'événements publics et de services locaux.",
+      "3 117 poursuites fédérales visant des sites Web en 2025 ; la règle ADA Title II impose WCAG 2.1 niveau AA aux grandes entités publiques et à leurs logiciels SaaS sous-traités d'ici le 26 avril 2027.",
   },
   {
-    id: "canada-aca-2027",
-    effectiveDate: "5 déc. 2027",
+    id: "quebec-bill96-sgqri-2027",
+    effectiveDate: "En vigueur + 1er juin 2027",
+    jurisdiction: "Québec, Canada",
+    instrument: "Loi 96 (OQLF) et norme SGQRI 008 3.0",
+    operationalImpact:
+      "Amendes de l'OQLF (exposition de 3 000 $ à 30 000 $/jour en récidive) et droit du client d'annuler les contrats SaaS non conformes, parallèlement aux règles WCAG 2.2 des marchés publics.",
+  },
+  {
+    id: "canada-aca-sor-2025-255",
+    effectiveDate: "5 déc. 2027 et 5 déc. 2028",
     jurisdiction: "Canada (fédéral)",
     instrument: "Règlement sur les technologies numériques LCA (DORS/2025-255)",
     operationalImpact:
-      "Impose la conformité CAN/ASC - EN 301 549, la publication de déclarations d'accessibilité et la responsabilité d'approvisionnement fédéral.",
+      "Sanctions administratives pécuniaires jusqu'à 250 000 $ par infraction ; règles Web et formation du secteur public fédéral dès le 5 décembre 2027, étendues au secteur privé (100+ employés : Web, mobile et approvisionnement) le 5 décembre 2028.",
+  },
+  {
+    id: "ontario-aoda-2026-2027",
+    effectiveDate: "31 déc. 2026 et 31 déc. 2027",
+    jurisdiction: "Ontario, Canada",
+    instrument: "Rapports LAPHO / AODA (privé 20+ et secteur public)",
+    operationalImpact:
+      "Vise le secteur privé (20+ employés) le 31 décembre 2026 et le secteur public le 31 décembre 2027 ; les ordonnances de pénalités provinciales ayant été rares, la véritable friction réside dans l'attestation légale obligatoire signée par un dirigeant plutôt que dans des amendes automatiques.",
   },
 ];
 
 export const pressKitEn: PressKitContent = {
   locale: "en",
-  lastUpdated: "2026-11-30",
+  lastUpdated: "2026-12-25",
   eyebrow: "UNAUTHENTICATED MEDIA KIT • EN / FR",
   pageTitle: "Press Kit & Factual Reference",
   pageSubtitle:
@@ -232,10 +232,10 @@ export const pressKitEn: PressKitContent = {
     beats: [
       {
         code: "BEAT A",
-        title: "Ontario AODA (Dec 31, 2026) & Federal ACA (2027–2028) Procurement Shifts",
+        title: "Federal ACA SOR/2025-255 ($250K AMPs) vs. Ontario AODA Executive Attestation",
         summary:
-          "Why Canadian municipalities, BIAs, and mid-market enterprises face procurement bottlenecks as Ontario's December 31, 2026 AODA filing deadline and federal SOR/2025-255 digital technology rules take effect.",
-        standardsCited: "Ontario AODA • Accessible BC Act • Canada ACA SOR/2025-255",
+          "Separating real commercial enforcement from paperwork filings: federal SOR/2025-255 carries Administrative Monetary Penalties up to $250,000 per violation across Dec 5, 2027 (public) and Dec 5, 2028 (private 100+ staff), whereas Ontario AODA (Dec 31, 2026 private 20+; Dec 31, 2027 public) creates friction primarily through mandatory senior-officer legal sign-off.",
+        standardsCited: "Canada ACA SOR/2025-255 • Ontario AODA • Accessible BC Act",
       },
       {
         code: "BEAT B",
@@ -266,8 +266,8 @@ export const pressKitEn: PressKitContent = {
         standardsCited: "CAN-ASC-6.2:2025 Equitable AI • Moffatt v. Air Canada (2024 BCCRT 149)",
       },
     ],
-    catalystsTitle: "2026–2027 Statutory & Benchmark Reference Timeline",
-    catalystsHeaders: ["Date", "Jurisdiction", "Instrument / Benchmark", "Operational Impact"],
+    catalystsTitle: "2026–2028 Commercial Procurement & Enforcement Catalysts",
+    catalystsHeaders: ["Timeline", "Jurisdiction / Scope", "Instrument / Ruling", "Commercial & Enforcement Teeth"],
     catalysts: regulatoryCatalysts,
   },
   biosSection: {
@@ -287,13 +287,13 @@ export const pressKitEn: PressKitContent = {
         id: "bio-120-en",
         label: "120-Word Editorial & Press Bio",
         wordCountLabel: "~120 Words",
-        text: "François Forestier is a Principal Accessibility Systems Architect and Commercial Operator based in Vancouver, British Columbia, operating bilingually in English and French. Combining over a decade of B2B operations and commercial P&L execution with systems engineering, he designs digital infrastructure engineered to WCAG 2.2 Level AA, EN 301 549 v4.1.1, and W3C COGA cognitive accessibility standards. He founded Local Market Hub, a sovereign Canadian B2B/B2G permitting and vendor compliance platform built on zero-PII data minimization, and maintains 7am-gym-app, an open-source reference application addressing dyslexia, ADHD, autism, dyspraxia, and dyscalculia. Separately, he serves on the board of WestPacific LOCAL ART Society (BC-S0085233), an independent British Columbia non-profit expanding zero-commission cultural access in Greater Vancouver.",
+        text: "François Forestier is a Principal Accessibility Systems Architect and Commercial Operator based in Vancouver, British Columbia, operating bilingually in English and French. Combining over a decade of commercial and field operations leadership with systems engineering, he designs digital infrastructure engineered to WCAG 2.2 Level AA, EN 301 549 v4.1.1, and W3C COGA cognitive accessibility standards. He founded Local Market Hub, a sovereign Canadian B2B/B2G permitting and vendor compliance platform built on zero-PII data minimization, and maintains 7am-gym-app, an open-source reference application addressing dyslexia, ADHD, autism, dyspraxia, and dyscalculia. Separately, he serves on the board of WestPacific LOCAL ART Society (BC-S0085233), an independent British Columbia non-profit expanding zero-commission cultural access in Greater Vancouver.",
       },
       {
         id: "bio-250-en",
         label: "250-Word Keynote & Conference Bio",
         wordCountLabel: "~250 Words",
-        text: "François Forestier is a Principal Accessibility Systems Architect and Commercial Operator based in Vancouver, British Columbia, working across English and French markets. After more than ten years leading commercial operations and retail P&L execution, he focused his engineering practice on a structural defect in modern software: 95.9% of top websites still fail baseline accessibility checks while statutory mandates—including Ontario's AODA, Canada's federal SOR/2025-255 regulations, U.S. ADA Title II, and the European Accessibility Act—converge across public and commercial procurement. Dyslexia forced Forestier to treat dense forms and multi-step portals as systems defects rather than user errors. He architected Local Market Hub, a sovereign Canadian B2B/B2G workflow platform that digitizes municipal permitting, insurance verification, and market booth operations using Next.js, TypeScript, Supabase Row-Level Security, zero-PII data minimization, and human-in-the-loop AI aligned with CAN-ASC-6.2:2025. To advance public research in cognitive accessibility, he also maintains 7am-gym-app, an open-source resistance training application implementing W3C COGA's eight objectives, explicit stepper controls, sensory-calm tokens, and zero-streak-reset tracking for neurodivergent users. All of his interfaces use first-party native CSS design tokens honoring OS motion and contrast settings under EN 301 549 v4.1.1 Clause 9.7, rejecting third-party JavaScript overlays. Outside his commercial SaaS work, Forestier contributes to WestPacific LOCAL ART Society (BC-S0085233), a separately governed British Columbia non-profit operating a free multilingual artist directory and zero-commission community arts initiatives.",
+        text: "François Forestier is a Principal Accessibility Systems Architect and Commercial Operator based in Vancouver, British Columbia, working across English and French markets. After more than ten years leading commercial and field operations, he focused his engineering practice on a structural defect in modern software: 95.9% of top websites still fail baseline accessibility checks while statutory mandates—including Ontario's AODA, Canada's federal SOR/2025-255 regulations, U.S. ADA Title II, and the European Accessibility Act—converge across public and commercial procurement. Dyslexia forced Forestier to treat dense forms and multi-step portals as systems defects rather than user errors. He architected Local Market Hub, a sovereign Canadian B2B/B2G workflow platform that digitizes municipal permitting, insurance verification, and market booth operations using Next.js, TypeScript, Supabase Row-Level Security, zero-PII data minimization, and human-in-the-loop AI aligned with CAN-ASC-6.2:2025. To advance public research in cognitive accessibility, he also maintains 7am-gym-app, an open-source resistance training application implementing W3C COGA's eight objectives, explicit stepper controls, sensory-calm tokens, and zero-streak-reset tracking for neurodivergent users. All of his interfaces use first-party native CSS design tokens honoring OS motion and contrast settings under EN 301 549 v4.1.1 Clause 9.7, rejecting third-party JavaScript overlays. Outside his commercial SaaS work, Forestier contributes to WestPacific LOCAL ART Society (BC-S0085233), a separately governed British Columbia non-profit operating a free multilingual artist directory and zero-commission community arts initiatives.",
       },
     ],
   },
@@ -402,7 +402,7 @@ export const pressKitEn: PressKitContent = {
 
 export const pressKitFr: PressKitContent = {
   locale: "fr",
-  lastUpdated: "2026-11-30",
+  lastUpdated: "2026-12-25",
   eyebrow: "DOSSIER DE PRESSE SANS AUTHENTIFICATION • FR / EN",
   pageTitle: "Dossier de presse et fiche factuelle",
   pageSubtitle:
@@ -470,10 +470,10 @@ export const pressKitFr: PressKitContent = {
     beats: [
       {
         code: "AXE A",
-        title: "Échéance ontarienne LAPHO (31 déc. 2026) et règlement fédéral LCA (2027–2028)",
+        title: "Règlement fédéral LCA DORS/2025-255 (250 k$ SAP) face à l'attestation dirigeant LAPHO",
         summary:
-          "Comment les municipalités, SDC/BIA et entreprises canadiennes font face aux exigences d'approvisionnement numérique à l'approche du 31 décembre 2026 en Ontario et du règlement fédéral DORS/2025-255.",
-        standardsCited: "LAPHO (AODA) Ontario • Accessible BC Act • LCA DORS/2025-255",
+          "Distinguer les sanctions financières réelles des dépôts déclaratifs : le règlement fédéral DORS/2025-255 prévoit jusqu'à 250 000 $ de sanctions par infraction (5 déc. 2027 secteur public ; 5 déc. 2028 privé 100+ employés), tandis que la LAPHO ontarienne (31 déc. 2026 privé 20+ ; 31 déc. 2027 public) agit surtout par l'obligation d'attestation légale signée par un dirigeant.",
+        standardsCited: "LCA DORS/2025-255 • LAPHO (AODA) Ontario • Accessible BC Act",
       },
       {
         code: "AXE B",
@@ -504,8 +504,8 @@ export const pressKitFr: PressKitContent = {
         standardsCited: "IA équitable CAN-ASC-6.2:2025 • Moffatt c. Air Canada (2024 BCCRT 149)",
       },
     ],
-    catalystsTitle: "Calendrier réglementaire et repères 2026–2027",
-    catalystsHeaders: ["Échéance", "Juridiction", "Instrument / Étude", "Impact opérationnel"],
+    catalystsTitle: "Catalyseurs commerciaux et d'application réglementaire (2026–2028)",
+    catalystsHeaders: ["Échéance", "Juridiction / Périmètre", "Instrument / Décision", "Levier commercial et sanctions"],
     catalysts: FRENCH_CATALYSTS,
   },
   biosSection: {
@@ -525,13 +525,13 @@ export const pressKitFr: PressKitContent = {
         id: "bio-120-fr",
         label: "Biographie presse et rédaction (120 mots)",
         wordCountLabel: "~120 mots",
-        text: "François Forestier est architecte principal de systèmes d'accessibilité et opérateur commercial établi à Vancouver, en Colombie-Britannique, travaillant en français et en anglais. Alliant plus de dix ans de direction des opérations B2B et de gestion de centres de profit à l'architecture logicielle, il conçoit des infrastructures numériques conformes aux principes d'ingénierie WCAG 2.2 niveau AA, EN 301 549 v4.1.1 et W3C COGA. Il dirige Local Market Hub, plateforme canadienne souveraine B2B/B2G de permis municipaux et de conformité des marchands reposant sur la minimisation zéro PII, et développe 7am-gym-app, application open source adaptée à la dyslexie, au TDAH, à l'autisme, à la dyspraxie et à la dyscalculie. Il siège séparément au conseil de WestPacific LOCAL ART Society (BC-S0085233), organisme culturel sans but lucratif indépendant.",
+        text: "François Forestier est architecte principal de systèmes d'accessibilité et opérateur commercial établi à Vancouver, en Colombie-Britannique, travaillant en français et en anglais. Alliant plus de dix ans de direction d'opérations commerciales et de terrain à l'architecture logicielle, il conçoit des infrastructures numériques conformes aux principes d'ingénierie WCAG 2.2 niveau AA, EN 301 549 v4.1.1 et W3C COGA. Il dirige Local Market Hub, plateforme canadienne souveraine B2B/B2G de permis municipaux et de conformité des marchands reposant sur la minimisation zéro PII, et développe 7am-gym-app, application open source adaptée à la dyslexie, au TDAH, à l'autisme, à la dyspraxie et à la dyscalculie. Il siège séparément au conseil de WestPacific LOCAL ART Society (BC-S0085233), organisme culturel sans but lucratif indépendant.",
       },
       {
         id: "bio-250-fr",
         label: "Biographie conférence et allocution principale (250 mots)",
         wordCountLabel: "~250 mots",
-        text: "François Forestier est architecte principal de systèmes d'accessibilité et opérateur commercial basé à Vancouver, en Colombie-Britannique, actif sur les marchés francophones et anglophones. Après plus d'une décennie à piloter des opérations commerciales B2B et la rentabilité d'unités d'exploitation, il consacre sa pratique d'ingénierie à un défaut structurel du logiciel contemporain : 95,9 % des principaux sites Web échouent encore aux vérifications de base alors que les échéances légales — LAPHO en Ontario, règlement fédéral DORS/2025-255 au Canada, SGQRI 008 3.0 au Québec, ADA Title II aux États-Unis et Acte européen sur l'accessibilité — transforment les achats publics et privés. La dyslexie l'a conduit à traiter les formulaires denses comme des défauts d'architecture plutôt que comme des erreurs humaines. Il a conçu Local Market Hub, plateforme canadienne souveraine B2B/B2G qui numérise la vérification des permis municipaux, des assurances et des emplacements de marchés avec Next.js, TypeScript, Supabase RLS, minimisation zéro PII et supervision humaine selon la norme CAN-ASC-6.2:2025. En recherche ouverte, il maintient 7am-gym-app, application d'entraînement musculaire appliquant les huit objectifs W3C COGA, des contrôles incrémentaux explicites et un suivi sur 30 jours sans pénalité de série. Toutes ses interfaces utilisent des jetons CSS natifs respectant prefers-reduced-motion et prefers-contrast (EN 301 549 v4.1.1 clause 9.7), rejetant les surcouches JavaScript tierces. Parallèlement et sous gouvernance distincte, il contribue à WestPacific LOCAL ART Society (BC-S0085233), société sans but lucratif britanno-colombienne dédiée à l'accès artistique gratuit et sans commission.",
+        text: "François Forestier est architecte principal de systèmes d'accessibilité et opérateur commercial basé à Vancouver, en Colombie-Britannique, actif sur les marchés francophones et anglophones. Après plus d'une décennie à piloter des opérations commerciales et de terrain, il consacre sa pratique d'ingénierie à un défaut structurel du logiciel contemporain : 95,9 % des principaux sites Web échouent encore aux vérifications de base alors que les échéances légales — LAPHO en Ontario, règlement fédéral DORS/2025-255 au Canada, SGQRI 008 3.0 au Québec, ADA Title II aux États-Unis et Acte européen sur l'accessibilité — transforment les achats publics et privés. La dyslexie l'a conduit à traiter les formulaires denses comme des défauts d'architecture plutôt que comme des erreurs humaines. Il a conçu Local Market Hub, plateforme canadienne souveraine B2B/B2G qui numérise la vérification des permis municipaux, des assurances et des emplacements de marchés avec Next.js, TypeScript, Supabase RLS, minimisation zéro PII et supervision humaine selon la norme CAN-ASC-6.2:2025. En recherche ouverte, il maintient 7am-gym-app, application d'entraînement musculaire appliquant les huit objectifs W3C COGA, des contrôles incrémentaux explicites et un suivi sur 30 jours sans pénalité de série. Toutes ses interfaces utilisent des jetons CSS natifs respectant prefers-reduced-motion et prefers-contrast (EN 301 549 v4.1.1 clause 9.7), rejetant les surcouches JavaScript tierces. Parallèlement et sous gouvernance distincte, il contribue à WestPacific LOCAL ART Society (BC-S0085233), société sans but lucratif britanno-colombienne dédiée à l'accès artistique gratuit et sans commission.",
       },
     ],
   },

@@ -1,54 +1,71 @@
 @import "tailwindcss";
 
 @theme inline {
+  --font-serif: var(--font-source-serif), Georgia, Cambria, "Times New Roman", serif;
   --font-sans: var(--font-lexend), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --bg-surface: #f9f9f7;
-  --text-primary: #1a1a1a;
-  --text-secondary: #4a4a4a;
-  --accent-focus: #005fcc;
-  --border-card: #d4d4d0;
-  --surface-elevated: #ffffff;
-  --surface-muted: #f0f0ec;
-  --border-interactive: #6e6e68;
-  --accent-subtle: #e7f0fb;
-  --edge-muted: #b5b5ae;
+  --bg-surface: #FAF8F4;
+  --surface-sand: #F2EFE9;
+  --surface-stone: #EAE4DA;
+  --surface-elevated: #FAF8F4;
+  --surface-muted: #F2EFE9;
+  --text-primary: #1C1B19;
+  --text-secondary: #54504A;
+  --border-card: #767066;
+  --border-interactive: #767066;
+  --accent-focus: #145199;
+  --accent-subtle: #E8F0FA;
+  --accent-pine: #1B5E44;
+  --accent-pine-subtle: #E7F2EC;
+  --accent-terracotta: #9E3B1F;
+  --edge-muted: #8C867C;
   --font-active: var(--font-lexend), system-ui, -apple-system, sans-serif;
-  --body-font-size: 1rem;
-  --body-line-height: 1.5;
+  --font-display: var(--font-source-serif), Georgia, Cambria, serif;
+  --body-font-size: 1.125rem;
+  --body-line-height: 1.6;
   --body-letter-spacing: normal;
   --body-word-spacing: normal;
-  --paragraph-spacing: 2em;
+  --paragraph-spacing: 1.5em;
 }
 
 @media (prefers-contrast: more) {
   html:not([data-contrast="standard"]) {
     --bg-surface: #ffffff;
-    --text-primary: #000000;
-    --text-secondary: #000000;
-    --accent-focus: #005fcc;
-    --border-card: #000000;
+    --surface-sand: #ffffff;
+    --surface-stone: #ffffff;
     --surface-elevated: #ffffff;
     --surface-muted: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #000000;
+    --border-card: #000000;
     --border-interactive: #000000;
+    --accent-focus: #145199;
     --accent-subtle: #ddeafb;
+    --accent-pine: #000000;
+    --accent-pine-subtle: #ffffff;
+    --accent-terracotta: #000000;
     --edge-muted: #595959;
   }
 }
 
 html[data-contrast="high"] {
   --bg-surface: #ffffff;
-  --text-primary: #000000;
-  --text-secondary: #000000;
-  --accent-focus: #005fcc;
-  --border-card: #000000;
+  --surface-sand: #ffffff;
+  --surface-stone: #ffffff;
   --surface-elevated: #ffffff;
   --surface-muted: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --border-card: #000000;
   --border-interactive: #000000;
+  --accent-focus: #145199;
   --accent-subtle: #ddeafb;
+  --accent-pine: #000000;
+  --accent-pine-subtle: #ffffff;
+  --accent-terracotta: #000000;
   --edge-muted: #595959;
 }
 
@@ -77,6 +94,13 @@ body {
   word-spacing: var(--body-word-spacing);
 }
 
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-style: normal;
+  text-align: left;
+}
+
 p {
   max-width: 65ch;
   margin-bottom: var(--paragraph-spacing);
@@ -84,6 +108,14 @@ p {
   text-align: left;
 }
 
+p:last-child {
+  margin-bottom: 0;
+}
+
+html[data-spacing="expanded"] h1,
+html[data-spacing="expanded"] h2,
+html[data-spacing="expanded"] h3,
+html[data-spacing="expanded"] summary,
 html[data-spacing="expanded"] p,
 html[data-spacing="expanded"] li,
 html[data-spacing="expanded"] dd,
@@ -106,10 +138,18 @@ html[data-spacing="expanded"] button {
   outline-offset: 2px;
 }
 
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
 .blueprint-grid {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border-card) 45%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border-card) 45%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--border-card) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border-card) 22%, transparent) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 

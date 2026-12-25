@@ -1,12 +1,5 @@
-"use client";
-
-import { useCallback, useRef, useState } from "react";
-import {
-  systemsData,
-  type SystemDiagramId,
-  type SystemProject,
-} from "@/data/brainData";
-import { SystemDetailDrawer } from "@/components/SystemDetailDrawer";
+import Link from "next/link";
+import { systemsData, type SystemDiagramId } from "@/data/brainData";
 
 function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
   switch (id) {
@@ -470,53 +463,42 @@ function MiniArchitectureDiagram({ id }: { id: SystemDiagramId }) {
 }
 
 export function SystemsBentoGrid() {
-  const [activeProject, setActiveProject] = useState<SystemProject | null>(
-    null
-  );
-  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const lastOpenedIdRef = useRef<string | null>(null);
-
-  const openProject = useCallback((project: SystemProject) => {
-    lastOpenedIdRef.current = project.id;
-    setActiveProject(project);
-  }, []);
-
-  const closeProject = useCallback(() => {
-    setActiveProject(null);
-    const lastId = lastOpenedIdRef.current;
-    if (lastId) {
-      requestAnimationFrame(() => {
-        triggerRefs.current[lastId]?.focus();
-      });
-    }
-  }, []);
-
   return (
     <section
       id="systems"
       aria-labelledby="systems-heading"
-      className="scroll-mt-24 border-b border-[var(--border-card)]"
+      className="scroll-mt-24 border-b border-[var(--border-card)] bg-[var(--bg-surface)]"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="mb-8 pb-6 border-b border-[var(--border-card)]">
-          <div className="font-mono text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-2">
-            03 / SHIPPED ARCHITECTURE &amp; GOVERNANCE BOUNDARIES
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-8 pb-6 border-b border-[var(--border-card)]">
+          <div>
+            <div className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--accent-terracotta)] mb-2">
+              Shipped Systems &amp; Governance Boundaries
+            </div>
+            <h2
+              id="systems-heading"
+              className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-2"
+            >
+              Connected Systems in Production
+            </h2>
+            <p className="text-[1.125rem] text-[var(--text-secondary)] leading-[1.6] max-w-[65ch]">
+              Commercial municipal software, open-source cognitive fitness
+              tools, and an independently governed British Columbia arts
+              society built to remove everyday digital barriers.
+            </p>
           </div>
-          <h2
-            id="systems-heading"
-            className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-2"
+
+          <Link
+            href="/map"
+            className="inline-flex min-h-[44px] min-w-[44px] self-start lg:self-auto items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-[var(--surface-sand)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
           >
-            Connected Systems Grid
-          </h2>
-          <div className="max-w-3xl text-sm sm:text-base text-[var(--text-secondary)]">
-            Sovereign Canadian GovTech SaaS, open-source W3C COGA R&amp;D, and
-            separately governed BC non-profit infrastructure engineered to WCAG
-            2.2 Level AA.
-          </div>
+            <span>Open 12-Node System Map</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         {/* Asymmetric 4-Card Bento Grid (7/5 + 5/7 on desktop) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {systemsData.map((project) => {
             const colSpanClass =
               project.bentoSpan === "wide" ? "lg:col-span-7" : "lg:col-span-5";
@@ -524,136 +506,174 @@ export function SystemsBentoGrid() {
             return (
               <article
                 key={project.id}
-                onClick={(event) => {
-                  const target = event.target as HTMLElement;
-                  if (target.closest("a") || target.closest("button")) {
-                    return;
-                  }
-                  openProject(project);
-                }}
-                className={`${colSpanClass} flex flex-col justify-between border border-[var(--border-card)] bg-[var(--surface-elevated)] p-6 sm:p-7 hover:border-[var(--border-interactive)] transition-colors cursor-pointer`}
+                className={`${colSpanClass} flex flex-col justify-between border border-[var(--border-card)] bg-[var(--surface-sand)] p-6 sm:p-8`}
               >
                 <div>
-                  {/* Card Header */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-focus)] font-bold">
+                  {project.id === "local-market-hub" && (
+                    <>
+                      {/* PHASE 2 ASSET SLOT 2/5: Local Market Hub Flagship Product Plate (16:10 AVIF/WebP) mounts here once uploaded to public/images/ */}
+                    </>
+                  )}
+                  {(project.id === "7am-gym-app" ||
+                    project.id === "westpacific-local-art") && (
+                    <>
+                      {/* PHASE 2 ASSET SLOT 3/5: Paired System Interface Plate (AVIF/WebP) mounts here once uploaded to public/images/ */}
+                    </>
+                  )}
+
+                  {/* Plain-Language Card Header */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-terracotta)]">
                       {project.code} • {project.category}
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-surface)] border border-[var(--border-card)] px-2 py-0.5">
+                    <span className="text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-surface)] border border-[var(--border-card)] px-2.5 py-1">
                       {project.statusLabel}
                     </span>
                   </div>
 
                   {project.governanceBadge && (
-                    <div className="mb-3 inline-block font-mono text-[11px] font-semibold text-[var(--text-primary)] bg-[var(--accent-subtle)] border border-[var(--accent-focus)] px-2.5 py-1">
+                    <div className="mb-3 inline-block text-xs font-semibold text-[var(--accent-pine)] bg-[var(--bg-surface)] border border-[var(--accent-pine)] px-2.5 py-1">
                       {project.governanceBadge}
                     </div>
                   )}
 
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)] mb-4">
+                  <h3 className="text-2xl sm:text-[1.625rem] font-bold tracking-tight text-[var(--text-primary)] mb-3">
                     {project.name}
                   </h3>
 
-                  {/* Bespoke 1px Inline SVG Mini-Architecture Diagram */}
-                  <div className="mb-5 border border-[var(--border-card)] bg-[var(--bg-surface)] px-3 py-2">
-                    <MiniArchitectureDiagram id={project.diagramId} />
+                  <p className="text-[1.125rem] text-[var(--text-primary)] leading-[1.6] mb-4 max-w-[65ch]">
+                    {project.plainOutcome}
+                  </p>
+
+                  <ul className="space-y-2.5 mb-5 text-base text-[var(--text-secondary)]">
+                    {project.plainHighlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-2.5 leading-[1.55]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="font-bold text-[var(--accent-pine)] mt-0.5 shrink-0"
+                        >
+                          •
+                        </span>
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Two-Layer Self-Assessed WCAG Label */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-card)] pt-3.5 mb-4">
+                    <span className="text-xs sm:text-sm font-semibold text-[var(--accent-pine)]">
+                      {project.wcagShortLabel}
+                    </span>
+                    <Link
+                      href={project.accessibilityReportHref}
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 px-2.5 text-xs sm:text-sm font-semibold text-[var(--accent-focus)] underline underline-offset-4"
+                    >
+                      <span>Accessibility report</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
 
-                  {/* Strictly Scannable Fields */}
-                  <dl className="space-y-3.5 text-sm">
-                    <div>
-                      <dt className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">
-                        Barrier Removed
-                      </dt>
-                      <dd className="text-[var(--text-primary)] leading-relaxed">
-                        {project.barrierRemoved}
-                      </dd>
-                    </div>
+                  {/* Native Collapsible Technical & Compliance Proof Drawer */}
+                  <details className="group border border-[var(--border-card)] bg-[var(--bg-surface)]">
+                    <summary className="flex min-h-[44px] w-full items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-stone)] transition-colors cursor-pointer select-none">
+                      <span>Technical &amp; Compliance Proof</span>
+                      <span
+                        aria-hidden="true"
+                        className="text-xs font-bold text-[var(--accent-focus)] transition-transform group-open:rotate-180"
+                      >
+                        ▾
+                      </span>
+                    </summary>
 
-                    <div>
-                      <dt className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
-                        Architecture
-                      </dt>
-                      <dd className="flex flex-wrap gap-1.5">
-                        {project.architecture.map((stackItem) => (
-                          <span
-                            key={stackItem}
-                            className="font-mono text-xs px-2 py-1 bg-[var(--bg-surface)] border border-[var(--border-card)] text-[var(--text-primary)]"
-                          >
-                            {stackItem}
-                          </span>
-                        ))}
-                      </dd>
-                    </div>
-
-                    <div>
-                      <dt className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">
-                        WCAG 2.2 &amp; Cognitive Standard
-                      </dt>
-                      <dd className="text-[var(--text-secondary)] leading-relaxed">
-                        {project.wcagStandard}
-                      </dd>
-                    </div>
-
-                    {project.verificationSlot && (
-                      <div className="border border-[var(--border-card)] bg-[var(--bg-surface)] p-3">
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-focus)] font-bold mb-1">
-                          CI/CD &amp; Cognitive Telemetry
-                        </dt>
-                        <dd className="text-xs text-[var(--text-primary)] leading-relaxed">
-                          {project.verificationSlot}
-                        </dd>
+                    <div className="border-t border-[var(--border-card)] p-4 space-y-4">
+                      <div className="border border-[var(--border-card)] bg-[var(--surface-sand)] px-3 py-2">
+                        <MiniArchitectureDiagram id={project.diagramId} />
                       </div>
-                    )}
-                  </dl>
+
+                      <div>
+                        <div className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
+                          Architecture &amp; Stack
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.architecture.map((stackItem) => (
+                            <span
+                              key={stackItem}
+                              className="font-mono text-xs px-2 py-1 bg-[var(--surface-sand)] border border-[var(--border-card)] text-[var(--text-primary)]"
+                            >
+                              {stackItem}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
+                          Statutory &amp; Technical Specifications
+                        </div>
+                        <ul className="space-y-2 font-mono text-xs text-[var(--text-primary)] leading-relaxed">
+                          {project.statutorySpecs.map((spec) => (
+                            <li key={spec} className="flex items-start gap-2">
+                              <span
+                                aria-hidden="true"
+                                className="text-[var(--accent-focus)] font-bold shrink-0"
+                              >
+                                →
+                              </span>
+                              <span>{spec}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {project.verificationSlot && (
+                        <div className="border border-[var(--border-card)] bg-[var(--surface-sand)] p-3 font-mono text-xs text-[var(--text-primary)] leading-relaxed">
+                          <strong className="block uppercase tracking-wider text-[var(--accent-focus)] mb-1">
+                            CI/CD &amp; Cognitive Telemetry
+                          </strong>
+                          {project.verificationSlot}
+                        </div>
+                      )}
+                    </div>
+                  </details>
                 </div>
 
-                {/* Live Proof Links + Drawer Trigger */}
-                <div className="mt-6 pt-4 border-t border-[var(--border-card)] flex flex-wrap items-center justify-between gap-2.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {project.proofLinks.length > 0 ? (
-                      project.proofLinks.map((proof) => (
-                        <a
-                          key={proof.url}
-                          href={proof.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
-                        >
-                          <span>{proof.label}</span>
-                          <span aria-hidden="true" className="font-mono">
-                            ↗
-                          </span>
-                        </a>
-                      ))
-                    ) : (
-                      <span className="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--text-secondary)] px-2.5 border border-[var(--border-card)] bg-[var(--bg-surface)]">
-                        Shared Cross-System Standard
-                      </span>
-                    )}
-                  </div>
-
-                  <button
-                    ref={(el) => {
-                      triggerRefs.current[project.id] = el;
-                    }}
-                    type="button"
-                    onClick={() => openProject(project)}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-surface)] border border-[var(--text-primary)] hover:opacity-90 transition-opacity cursor-pointer"
-                  >
-                    <span>Architecture Specs</span>
-                    <span aria-hidden="true" className="font-mono">
-                      →
-                    </span>
-                  </button>
+                {/* Live Proof Links */}
+                <div className="mt-6 pt-4 border-t border-[var(--border-card)] flex flex-wrap items-center gap-2.5">
+                  {project.proofLinks.length > 0 ? (
+                    project.proofLinks.map((proof, idx) => (
+                      <a
+                        key={proof.url}
+                        href={proof.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors ${
+                          idx === 0
+                            ? "bg-[var(--accent-focus)] text-[#FFFFFF] border-[var(--accent-focus)] hover:opacity-90"
+                            : "bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-interactive)] hover:border-[var(--accent-focus)]"
+                        }`}
+                      >
+                        <span>{proof.label}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ))
+                  ) : (
+                    <Link
+                      href="/map"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-interactive)] hover:border-[var(--accent-focus)] transition-colors"
+                    >
+                      <span>Inspect Shared Map (/map)</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
                 </div>
               </article>
             );
           })}
         </div>
       </div>
-
-      <SystemDetailDrawer project={activeProject} onClose={closeProject} />
     </section>
   );
 }
